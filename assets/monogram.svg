@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="stem" x1="0" x2=".92" y1="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#020a29"/><stop offset=".26" stop-color="#07309e"/><stop offset=".48" stop-color="#125aff"/><stop offset=".64" stop-color="#073cc4"/><stop offset="1" stop-color="#030b2b"/></linearGradient>
+<linearGradient id="b" x1=".12" y1="0" x2=".88" y2="1"><stop stop-color="#0c46db"/><stop offset=".18" stop-color="#020b30"/><stop offset=".38" stop-color="#103ecc"/><stop offset=".54" stop-color="#1257ff"/><stop offset=".75" stop-color="#03144f"/><stop offset="1" stop-color="#0a30ac"/></linearGradient>
+<linearGradient id="arm" x1="0" y1="1" x2=".86" y2="0"><stop stop-color="#031037"/><stop offset=".42" stop-color="#0735ae"/><stop offset=".61" stop-color="#1563ff"/><stop offset="1" stop-color="#020a21"/></linearGradient>
+</defs>
+<g transform="translate(5 -55) skewX(-9)">
+<path fill="url(#stem)" d="M125 -35H329V984H125z"/>
+<path fill="url(#b)" fill-rule="evenodd" d="M341 -35H531Q744 -35 744 178V252Q744 379 642 437Q775 486 775 634V734Q775 964 537 984H341V788H491Q561 788 561 708V646Q561 549 484 549H341V360H478Q542 360 542 272V231Q542 158 475 158H341Z"/>
+<path fill="url(#arm)" d="M699 -35H932L1081 318L967 586Z"/>
+<path fill="url(#stem)" d="M1249 -35H1497L1092 624V984H859V621Z"/>
+</g></svg>
