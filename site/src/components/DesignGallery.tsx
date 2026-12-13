@@ -1,63 +1,158 @@
-import { useMemo, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import {
   DESIGN_WORKS,
-  PROFILE,
   type DesignCategory,
   type DesignWork,
 } from '../data/portfolio';
 import { useLanguage } from '../context/LanguageContext';
-import { Badge, Button, SectionHeading } from './ui/Primitives';
+import { useReveal } from '../hooks/useReveal';
 import { ProjectModal } from './ProjectModal';
 
-const CATEGORY_ORDER: DesignCategory[] = [
-  'all',
-  'brand',
-  'editorial',
-  'packaging',
-];
+type ViewMode = 'grid' | 'index';
 
-function getGridSpanClass(
-  category: DesignCategory,
-  index: number,
-  total: number,
-): string {
-  if (total === 1) {
-    return 'md:col-span-8';
+const CATEGORIES: DesignCategory[] = ['all', 'brand', 'editorial', 'packaging'];
+
+function getGallerySlot(index: number): { span: string; aspect: string } {
+  const mod = index % 4;
+  if (mod === 0) {
+    return {
+      span: 'md:col-span-7',
+      aspect: 'aspect-[4/3] md:aspect-[16/11]',
+    };
   }
-  if (total === 2) {
-    return 'md:col-span-6';
+  if (mod === 1) {
+    return {
+      span: 'md:col-span-5 md:mt-16',
+      aspect: 'aspect-[4/3]',
+    };
   }
-  if (category === 'editorial' && total === 5) {
-    if (index === 0) return 'md:col-span-7';
-    if (index === 1) return 'md:col-span-5';
-    return 'md:col-span-4';
+  if (mod === 2) {
+    return {
+      span: 'md:col-span-5',
+      aspect: 'aspect-[4/3]',
+    };
   }
-  // Balanced 8-item editorial interlock (2 + 2 + 2 + 2 = 4 complete rows)
-  const pattern = [
-    'md:col-span-7',
-    'md:col-span-5',
-    'md:col-span-5',
-    'md:col-span-7',
-    'md:col-span-6',
-    'md:col-span-6',
-    'md:col-span-5',
-    'md:col-span-7',
-  ];
-  return pattern[index % pattern.length];
+  return {
+    span: 'md:col-span-7 md:mt-14',
+    aspect: 'aspect-[4/3] md:aspect-[16/11]',
+  };
 }
 
-function getAspectClass(spanClass: string): string {
-  if (spanClass === 'md:col-span-7' || spanClass === 'md:col-span-8') {
-    return 'aspect-[4/3] md:aspect-[16/10]';
-  }
-  return 'aspect-[4/3]';
+interface GalleryPlateProps {
+  work: DesignWork;
+  index: number;
+  title: string;
+  categoryLabel: string;
+  onOpen: (work: DesignWork) => void;
+}
+
+function GalleryPlate({
+  work,
+  index,
+  title,
+  categoryLabel,
+  onOpen,
+}: GalleryPlateProps) {
+  const { ref, visible } = useReveal<HTMLElement>(0.06);
+  const slot = getGallerySlot(index);
+
+  return (
+    <article
+      ref={ref}
+      data-visible={visible ? 'true' : 'false'}
+      className={['reveal-block min-w-0', slot.span].join(' ')}
+    >
+      <button
+        type="button"
+        onClick={() => onOpen(work)}
+        className="group block w-full cursor-pointer text-left"
+      >
+        <div
+          className={[
+            'overflow-hidden rounded-[2px] bg-[var(--mat)]',
+            slot.aspect,
+          ].join(' ')}
+        >
+          <img
+            src={work.image}
+            alt={title}
+            width={808}
+            height={632}
+            loading={index < 2 ? 'eager' : 'lazy'}
+            decoding="async"
+            className="h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.028]"
+          />
+        </div>
+
+        <div className="mt-3.5 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+          <h3 className="min-w-0 text-[15px] font-medium leading-[1.35] tracking-[-0.015em] text-[var(--ink)] transition-colors duration-[var(--dur-fast)] group-hover:text-[var(--accent)] sm:text-[16px]">
+            {title}
+          </h3>
+          <span className="font-mono-tabular shrink-0 whitespace-nowrap text-[11px] text-[var(--ink-3)] sm:text-[12px]">
+            {categoryLabel} · {work.year}
+          </span>
+        </div>
+      </button>
+    </article>
+  );
 }
 
 export function DesignGallery() {
   const { t, pick } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<DesignCategory>('all');
+  const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [selectedWork, setSelectedWork] = useState<DesignWork | null>(null);
+  const [hoveredWork, setHoveredWork] = useState<DesignWork | null>(null);
+  const [previewWork, setPreviewWork] = useState<DesignWork | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  const previewRef = useRef<HTMLDivElement | null>(null);
+  const targetPos = useRef({ x: 0, y: 0 });
+  const currentPos = useRef({ x: 0, y: 0 });
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return;
+    }
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    if (viewMode !== 'index' || reducedMotion || !hoveredWork) {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      return;
+    }
+
+    const tick = () => {
+      const dx = targetPos.current.x - currentPos.current.x;
+      const dy = targetPos.current.y - currentPos.current.y;
+      currentPos.current.x += dx * 0.14;
+      currentPos.current.y += dy * 0.14;
+
+      if (previewRef.current) {
+        previewRef.current.style.transform = `translate3d(${currentPos.current.x.toFixed(1)}px, ${currentPos.current.y.toFixed(1)}px, 0)`;
+      }
+
+      rafRef.current = window.requestAnimationFrame(tick);
+    };
+
+    rafRef.current = window.requestAnimationFrame(tick);
+
+    return () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [viewMode, reducedMotion, hoveredWork]);
 
   const counts = useMemo<Record<DesignCategory, number>>(() => {
     const next: Record<DesignCategory, number> = {
@@ -79,175 +174,236 @@ export function DesignGallery() {
     return DESIGN_WORKS.filter((work) => work.category === activeCategory);
   }, [activeCategory]);
 
+  const computeClampedPosition = (clientX: number, clientY: number) => {
+    const plateWidth = 290;
+    const plateHeight = 218;
+    const offsetX = 28;
+    const offsetY = -plateHeight * 0.5;
+    const maxX = Math.max(16, window.innerWidth - plateWidth - 20);
+    const maxY = Math.max(16, window.innerHeight - plateHeight - 20);
+
+    const rawX =
+      clientX + offsetX + plateWidth > window.innerWidth - 16
+        ? clientX - plateWidth - 24
+        : clientX + offsetX;
+    const rawY = clientY + offsetY;
+
+    return {
+      x: Math.min(Math.max(16, rawX), maxX),
+      y: Math.min(Math.max(16, rawY), maxY),
+    };
+  };
+
+  const handleRowEnter = (
+    work: DesignWork,
+    event: MouseEvent<HTMLButtonElement>,
+  ) => {
+    setPreviewWork(work);
+    setHoveredWork(work);
+    if (reducedMotion) return;
+
+    const pos = computeClampedPosition(event.clientX, event.clientY);
+    targetPos.current = pos;
+    if (!hoveredWork) {
+      currentPos.current = pos;
+      if (previewRef.current) {
+        previewRef.current.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0)`;
+      }
+    }
+  };
+
+  const handleRowMove = (event: MouseEvent<HTMLButtonElement>) => {
+    if (reducedMotion) return;
+    targetPos.current = computeClampedPosition(event.clientX, event.clientY);
+  };
+
+  const handleRowLeave = () => {
+    setHoveredWork(null);
+  };
+
   return (
     <section
-      id="design"
-      className="scroll-mt-20 py-16 sm:py-20 lg:py-28"
+      id="work"
+      className="mx-auto max-w-[1400px] scroll-mt-16 px-5 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-32"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          index={t.design.index}
-          eyebrow={t.design.eyebrow}
-          title={t.design.title}
-          subtitle={t.design.subtitle}
-          surface="paper"
-          action={
-            <Button
-              href={PROFILE.links.behance}
-              target="_blank"
-              variant="secondary"
-              size="sm"
-            >
-              <span>{t.design.viewProfile}</span>
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
-            </Button>
-          }
-        />
+      {/* Top Hairline Section Header */}
+      <div className="mb-10 flex flex-col gap-6 border-t border-[var(--rule)] pt-8 sm:mb-16 sm:pt-10 lg:flex-row lg:items-end lg:justify-between">
+        <h2 className="text-[clamp(1.75rem,3.6vw,2.85rem)] font-medium leading-[1.08] tracking-[-0.032em] text-[var(--ink)]">
+          {t.work.heading}
+        </h2>
 
-        {/* Category Filter Tabs (non-scroll-jumping buttons) */}
-        <div
-          role="tablist"
-          aria-label={t.design.eyebrow}
-          className="mt-8 flex flex-wrap items-center gap-2 sm:mt-10"
-        >
-          {CATEGORY_ORDER.map((category) => {
-            const isActive = activeCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-controls="design-works-grid"
-                onClick={() => setActiveCategory(category)}
-                className={[
-                  'inline-flex h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] border px-3.5 text-[13px] font-medium',
-                  'transition-[background-color,border-color,color] duration-[var(--dur-fast)] ease-[var(--ease-out)]',
-                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]',
-                  isActive
-                    ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]'
-                    : 'border-[var(--color-paper-border)] bg-[var(--color-paper-card)] text-[var(--color-ink-secondary)] hover:border-[var(--color-paper-border-strong)] hover:text-[var(--color-ink)]',
-                ].join(' ')}
-              >
-                <span>{t.design.filters[category]}</span>
-                <span
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          {/* Text-only category filters */}
+          <div
+            role="tablist"
+            aria-label={t.work.heading}
+            className="flex flex-wrap items-center gap-x-5 gap-y-2"
+          >
+            {CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="work-collection"
+                  onClick={() => {
+                    setActiveCategory(category);
+                    setHoveredWork(null);
+                  }}
                   className={[
-                    'font-mono-tabular text-[11px]',
+                    'inline-flex cursor-pointer items-baseline gap-1 border-b pb-1 text-[13px] font-medium whitespace-nowrap transition-colors duration-[var(--dur-fast)] sm:text-[14px]',
                     isActive
-                      ? 'text-[var(--color-obsidian-secondary)]'
-                      : 'text-[var(--color-ink-muted)]',
+                      ? 'border-[var(--ink)] text-[var(--ink)]'
+                      : 'border-transparent text-[var(--ink-3)] hover:text-[var(--ink)]',
                   ].join(' ')}
                 >
-                  {counts[category]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Asymmetric Editorial Grid */}
-        <div
-          id="design-works-grid"
-          role="tabpanel"
-          className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-12"
-        >
-          {filteredWorks.map((work, idx) => {
-            const spanClass = getGridSpanClass(
-              activeCategory,
-              idx,
-              filteredWorks.length,
-            );
-            const aspectClass = getAspectClass(spanClass);
-            const titleText = pick(work.title);
-            const summaryText = pick(work.summary);
-            const categoryText = pick(work.categoryLabel);
-
-            return (
-              <article
-                key={work.id}
-                className={['min-w-0', spanClass].join(' ')}
-              >
-                <button
-                  type="button"
-                  onClick={() => setSelectedWork(work)}
-                  aria-label={`${titleText} — ${t.design.openWork}`}
-                  className="group flex h-full w-full cursor-pointer flex-col overflow-clip rounded-[var(--radius-card)] border border-[var(--color-paper-border)] bg-[var(--color-paper-card)] text-left transition-[border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-out)] hover:border-[var(--color-paper-border-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
-                >
-                  {/* Artwork Preview */}
-                  <div
-                    className={[
-                      'relative w-full overflow-clip border-b border-[var(--color-paper-border)] bg-[var(--color-paper-2)]',
-                      aspectClass,
-                    ].join(' ')}
-                  >
-                    <img
-                      src={work.image}
-                      alt={titleText}
-                      width={808}
-                      height={632}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-center transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] group-hover:scale-[1.02]"
-                    />
-                  </div>
-
-                  {/* Editorial Card Metadata */}
-                  <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono-tabular text-xs font-medium text-[var(--color-accent-ink)]">
-                            {work.index}
-                          </span>
-                          <span
-                            className="text-xs text-[var(--color-paper-border-strong)]"
-                            aria-hidden="true"
-                          >
-                            /
-                          </span>
-                          <span className="font-mono-tabular text-xs text-[var(--color-ink-muted)]">
-                            {work.year}
-                          </span>
-                        </div>
-
-                        <Badge tone="paper">{categoryText}</Badge>
-                      </div>
-
-                      <h3 className="font-display not-italic mt-3.5 min-w-0 text-lg font-semibold leading-[1.22] tracking-[-0.02em] text-[var(--color-ink)] [overflow-wrap:anywhere] sm:text-[21px]">
-                        {titleText}
-                      </h3>
-
-                      <p className="mt-2 line-clamp-2 text-sm leading-[1.58] text-[var(--color-ink-secondary)]">
-                        {summaryText}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-3 border-t border-[var(--color-paper-border)] pt-3.5">
-                      <span className="font-mono-tabular min-w-0 truncate text-xs text-[var(--color-ink-muted)]">
-                        {work.tools.slice(0, 2).join(' · ')}
-                      </span>
-                      <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-[var(--color-ink)]">
-                        <span>{t.design.openWork}</span>
-                        <ArrowUpRight
-                          className="h-3.5 w-3.5 shrink-0 transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </div>
-                  </div>
+                  <span>{t.work.filters[category]}</span>
+                  <sup className="font-mono-tabular text-[10px] leading-none text-[var(--ink-3)]">
+                    {counts[category]}
+                  </sup>
                 </button>
-              </article>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          {/* Desktop-only Grid / Index Switcher */}
+          <div
+            role="group"
+            aria-label={`${t.work.viewGrid} / ${t.work.viewIndex}`}
+            className="hidden items-center gap-3 border-l border-[var(--rule)] pl-6 lg:inline-flex"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setViewMode('grid');
+                setHoveredWork(null);
+              }}
+              aria-pressed={viewMode === 'grid'}
+              className={[
+                'font-mono-tabular cursor-pointer border-b pb-1 text-[12px] font-medium whitespace-nowrap transition-colors duration-[var(--dur-fast)]',
+                viewMode === 'grid'
+                  ? 'border-[var(--ink)] text-[var(--ink)]'
+                  : 'border-transparent text-[var(--ink-3)] hover:text-[var(--ink)]',
+              ].join(' ')}
+            >
+              {t.work.viewGrid}
+            </button>
+            <span className="select-none text-[12px] text-[var(--ink-3)]" aria-hidden="true">
+              /
+            </span>
+            <button
+              type="button"
+              onClick={() => setViewMode('index')}
+              aria-pressed={viewMode === 'index'}
+              className={[
+                'font-mono-tabular cursor-pointer border-b pb-1 text-[12px] font-medium whitespace-nowrap transition-colors duration-[var(--dur-fast)]',
+                viewMode === 'index'
+                  ? 'border-[var(--ink)] text-[var(--ink)]'
+                  : 'border-transparent text-[var(--ink-3)] hover:text-[var(--ink)]',
+              ].join(' ')}
+            >
+              {t.work.viewIndex}
+            </button>
+          </div>
         </div>
       </div>
 
-      <ProjectModal work={selectedWork} onClose={() => setSelectedWork(null)} />
+      {/* Exhibition Container */}
+      <div id="work-collection" role="tabpanel">
+        {/* Museum Gallery Grid (always shown on < lg, or when Grid mode active) */}
+        <div
+          className={[
+            'grid-cols-1 gap-x-8 gap-y-12 sm:gap-y-20 md:grid-cols-12 lg:gap-x-12',
+            viewMode === 'grid' ? 'grid' : 'grid lg:hidden',
+          ].join(' ')}
+        >
+          {filteredWorks.map((work, idx) => (
+            <GalleryPlate
+              key={work.id}
+              work={work}
+              index={idx}
+              title={pick(work.title)}
+              categoryLabel={pick(work.categoryLabel)}
+              onOpen={setSelectedWork}
+            />
+          ))}
+        </div>
+
+        {/* Desktop Index Archive View */}
+        {viewMode === 'index' ? (
+          <div
+            className="hidden border-t border-[var(--rule)] lg:block"
+            onMouseLeave={handleRowLeave}
+          >
+            {filteredWorks.map((work) => {
+              const title = pick(work.title);
+              const categoryLabel = pick(work.categoryLabel);
+              return (
+                <button
+                  key={work.id}
+                  type="button"
+                  onClick={() => {
+                    setHoveredWork(null);
+                    setSelectedWork(work);
+                  }}
+                  onMouseEnter={(event) => handleRowEnter(work, event)}
+                  onMouseMove={handleRowMove}
+                  className="group -mx-2 grid w-[calc(100%+1rem)] cursor-pointer grid-cols-[minmax(0,2.05fr)_minmax(0,0.95fr)_minmax(0,1.55fr)_56px_28px] items-baseline gap-6 rounded-[2px] border-b border-[var(--rule)] px-2 py-6 text-left transition-colors duration-[var(--dur-fast)] hover:bg-[var(--hover-wash)]"
+                >
+                  <span className="min-w-0 text-[22px] font-medium leading-[1.2] tracking-[-0.02em] text-[var(--ink)] transition-colors duration-[var(--dur-fast)] group-hover:text-[var(--accent)] xl:text-[26px]">
+                    {title}
+                  </span>
+                  <span className="whitespace-nowrap text-[13px] text-[var(--ink-2)]">
+                    {categoryLabel}
+                  </span>
+                  <span className="font-mono-tabular text-[12px] leading-[1.45] text-[var(--ink-3)]">
+                    {work.tools.join(' · ')}
+                  </span>
+                  <span className="font-mono-tabular text-right text-[12px] text-[var(--ink-3)]">
+                    {work.year}
+                  </span>
+                  <span
+                    className="text-right text-[16px] text-[var(--ink-3)] transition-[transform,color] duration-[var(--dur-fast)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
+                    aria-hidden="true"
+                  >
+                    ↗
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+      </div>
+
+      {/* Smooth Cursor-Following Floating Artwork Preview Plate (Index Mode, Desktop) */}
+      {viewMode === 'index' && !reducedMotion && previewWork ? (
+        <div
+          ref={previewRef}
+          aria-hidden="true"
+          className={[
+            'pointer-events-none fixed top-0 left-0 z-30 hidden aspect-[4/3] w-[290px] overflow-hidden rounded-[2px] bg-[var(--mat)] transition-opacity duration-[var(--dur-fast)] ease-[var(--ease-expo)] lg:block',
+            hoveredWork ? 'opacity-100' : 'opacity-0',
+          ].join(' ')}
+          style={{ willChange: 'transform' }}
+        >
+          <img
+            src={previewWork.image}
+            alt=""
+            width={808}
+            height={632}
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+      ) : null}
+
+      <ProjectModal
+        works={filteredWorks}
+        activeWork={selectedWork}
+        onSelectWork={setSelectedWork}
+        onClose={() => setSelectedWork(null)}
+      />
     </section>
   );
 }

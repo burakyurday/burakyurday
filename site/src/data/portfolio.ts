@@ -4,7 +4,6 @@ export type DesignCategory = 'all' | 'brand' | 'editorial' | 'packaging';
 
 export interface DesignWork {
   id: string;
-  index: string;
   title: LocalizedString;
   category: Exclude<DesignCategory, 'all'>;
   categoryLabel: LocalizedString;
@@ -19,7 +18,6 @@ export interface DesignWork {
 
 export interface SoftwareProject {
   id: string;
-  index: string;
   name: string;
   tagline: LocalizedString;
   description: LocalizedString;
@@ -28,19 +26,6 @@ export interface SoftwareProject {
   urlLabel: LocalizedString;
   status: LocalizedString;
   featured?: boolean;
-  metricsNote?: LocalizedString;
-}
-
-export interface ServiceCapability {
-  id: string;
-  index: string;
-  title: LocalizedString;
-  subtitle: LocalizedString;
-  description: LocalizedString;
-  tags: string[];
-  variant: 'wide' | 'medium' | 'tall';
-  ctaUrl?: string;
-  ctaLabel?: LocalizedString;
 }
 
 export interface TimelineItem {
@@ -70,8 +55,8 @@ export interface LanguageSpoken {
 export const PROFILE = {
   name: 'M. Burak Yurday',
   shortName: 'Burak Yurday',
-  mark: 'burak.',
   email: 'mehmetburakyurday@gmail.com',
+  portrait: '/images/burak-portrait.jpg',
   location: { tr: 'İzmir, Türkiye', en: 'İzmir, Turkey' } as LocalizedString,
   links: {
     behance: 'https://www.behance.net/burakyurdayy',
@@ -85,7 +70,6 @@ export const PROFILE = {
 export const DESIGN_WORKS: DesignWork[] = [
   {
     id: 'sehit-ahmet-oruc-logo',
-    index: '01',
     title: {
       tr: 'Şehit Ahmet Oruç Ortaokulu — Logo Redesign',
       en: 'Şehit Ahmet Oruç Middle School — Logo Redesign',
@@ -108,10 +92,9 @@ export const DESIGN_WORKS: DesignWork[] = [
   },
   {
     id: 'nutuk-kitap-kapagi',
-    index: '02',
     title: {
-      tr: 'Fotoğraflarla Nutuk – Kitap Kapağı Tasarımı',
-      en: 'Nutuk in Photographs — Book Cover Design',
+      tr: 'Fotoğraflarla Nutuk — Kitap Kapağı',
+      en: 'Nutuk in Photographs — Book Cover',
     },
     category: 'editorial',
     categoryLabel: {
@@ -131,10 +114,9 @@ export const DESIGN_WORKS: DesignWork[] = [
   },
   {
     id: 'hakimiyet-davetiye',
-    index: '03',
     title: {
-      tr: 'Hakimiyet Basın Onur Gecesi 2026 – Davetiye Tasarımı',
-      en: 'Hakimiyet Press Honor Night 2026 — Invitation Design',
+      tr: 'Hakimiyet Basın Onur Gecesi 2026',
+      en: 'Hakimiyet Press Honor Night 2026',
     },
     category: 'editorial',
     categoryLabel: {
@@ -153,9 +135,8 @@ export const DESIGN_WORKS: DesignWork[] = [
   },
   {
     id: 'rock-dergi',
-    index: '04',
     title: {
-      tr: "Rock'ın Türk Çocukları (Dergi Tasarımı)",
+      tr: "Rock'ın Türk Çocukları — Dergi Tasarımı",
       en: "Rock'ın Türk Çocukları — Editorial Magazine",
     },
     category: 'editorial',
@@ -175,10 +156,9 @@ export const DESIGN_WORKS: DesignWork[] = [
   },
   {
     id: 'vitamin-etiketi',
-    index: '05',
     title: {
       tr: 'Vitamin Etiketi Tasarımı',
-      en: 'Vitamin Supplement Label Design',
+      en: 'Vitamin Supplement Label',
     },
     category: 'packaging',
     categoryLabel: {
@@ -197,10 +177,9 @@ export const DESIGN_WORKS: DesignWork[] = [
   },
   {
     id: 'sennheiser-reklam',
-    index: '06',
     title: {
-      tr: 'Sennheiser Dergi Reklam Çalışması',
-      en: 'Sennheiser — Print Magazine Advertisement',
+      tr: 'Sennheiser — Dergi Reklamı',
+      en: 'Sennheiser — Magazine Advertisement',
     },
     category: 'editorial',
     categoryLabel: {
@@ -219,7 +198,6 @@ export const DESIGN_WORKS: DesignWork[] = [
   },
   {
     id: 'duvar-takvimi',
-    index: '07',
     title: {
       tr: 'Duvar Takvimi Çalışması',
       en: 'Wall Calendar Print Study',
@@ -241,7 +219,6 @@ export const DESIGN_WORKS: DesignWork[] = [
   },
   {
     id: '19-mayis-afis',
-    index: '08',
     title: {
       tr: '19 Mayıs Afiş Çalışması',
       en: '19 May Commemorative Poster',
@@ -266,35 +243,29 @@ export const DESIGN_WORKS: DesignWork[] = [
 export const SOFTWARE_PROJECTS: SoftwareProject[] = [
   {
     id: 'mutfak-sync',
-    index: '01',
     name: 'Mutfak Sync',
     tagline: {
       tr: 'Yaratıcı ekipler için tek yönlü masaüstü yedekleme',
       en: 'One-way desktop backup for creative teams',
     },
     description: {
-      tr: 'Yerel proje klasörlerini mevcut dizin yapısını koruyarak Google Drive üzerine tek yönlü yedekleyen, Rust ve Tauri tabanlı çapraz platform masaüstü uygulaması.',
-      en: 'Cross-platform desktop backup utility built with Rust and Tauri for creative teams, providing one-way Google Drive synchronization with full folder structure preservation.',
+      tr: 'Yerel proje klasörlerini dizin yapısını koruyarak Google Drive üzerine tek yönlü yedekleyen, Rust ve Tauri tabanlı çapraz platform masaüstü uygulaması.',
+      en: 'Cross-platform desktop backup utility built with Rust and Tauri for creative teams, providing one-way Google Drive synchronization with full folder preservation.',
     },
     stack: ['Rust', 'Tauri', 'React', 'TypeScript'],
     url: 'https://github.com/burakyurday/mutfak-sync',
     urlLabel: {
-      tr: 'GitHub Deposu',
-      en: 'GitHub Repository',
+      tr: 'GitHub',
+      en: 'GitHub',
     },
     status: {
       tr: 'Geliştirme Önizlemesi',
       en: 'Development Preview',
     },
     featured: true,
-    metricsNote: {
-      tr: 'Masaüstü uygulaması · Tek yönlü senkronizasyon',
-      en: 'Desktop application · One-way synchronization',
-    },
   },
   {
     id: 'mutfak-ajans-web',
-    index: '02',
     name: 'Mutfak Ajans Web & CMS',
     tagline: {
       tr: 'Ajans vitrini ve özel içerik yönetim altyapısı',
@@ -302,13 +273,13 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     },
     description: {
       tr: 'Mutfak Ajans için tasarlanıp geliştirilen, portfolyo projelerini ve hizmet içeriklerini düzenli akışta yayınlayan modern web uygulaması.',
-      en: 'Production agency website and custom content management layer built for Mutfak Ajans to publish client work and studio capabilities.',
+      en: 'Production agency website and custom content management platform built for Mutfak Ajans to publish client work and studio updates.',
     },
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
     url: 'https://mutfakajans.com.tr',
     urlLabel: {
-      tr: 'Canlı Site',
-      en: 'Live Website',
+      tr: 'mutfakajans.com.tr',
+      en: 'mutfakajans.com.tr',
     },
     status: {
       tr: 'Yayında',
@@ -317,21 +288,20 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
   },
   {
     id: 'sos-bark',
-    index: '03',
     name: 'SOS Bark',
     tagline: {
       tr: 'Android’den iPhone’a acil bildirim prototipi',
       en: 'Android-to-iPhone SOS notification prototype',
     },
     description: {
-      tr: 'Bark bildirim protokolü aracılığıyla Android cihazlardan iOS cihazlara doğrudan acil durum uyarısı gönderen hafif mobil uygulama prototipi.',
+      tr: 'Bark bildirim protokolü aracılığıyla Android cihazlardan iOS tarafına doğrudan acil durum uyarısı gönderen hafif mobil uygulama prototipi.',
       en: 'Experimental Android prototype delivering direct emergency notifications to iPhone devices through the Bark push protocol.',
     },
     stack: ['Java', 'Android', 'Gradle'],
     url: 'https://github.com/burakyurday/sos-bark',
     urlLabel: {
-      tr: 'GitHub Deposu',
-      en: 'GitHub Repository',
+      tr: 'GitHub',
+      en: 'GitHub',
     },
     status: {
       tr: 'Deneysel Prototip',
@@ -340,21 +310,20 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
   },
   {
     id: 'automated-github-metrics',
-    index: '04',
     name: 'Automated GitHub Metrics',
     tagline: {
       tr: 'Zamanlanmış GitHub metrik ve SVG üretim hattı',
       en: 'Scheduled GitHub metrics and SVG pipeline',
     },
     description: {
-      tr: 'Kamuya açık GitHub depo ve dil istatistiklerini Python ve GitHub Actions ile otomatik olarak derleyip temiz SVG kartlarına dönüştüren iş akışı.',
+      tr: 'Kamuya açık GitHub depo ve dil istatistiklerini Python ve GitHub Actions ile otomatik derleyip temiz SVG grafiklerine dönüştüren iş akışı.',
       en: 'Automated workflow combining Python and GitHub Actions to compile public repository and language telemetry into clean SVG graphics.',
     },
     stack: ['Python', 'GitHub Actions', 'SVG'],
     url: 'https://github.com/burakyurday/burakyurday',
     urlLabel: {
-      tr: 'GitHub Deposu',
-      en: 'GitHub Repository',
+      tr: 'GitHub',
+      en: 'GitHub',
     },
     status: {
       tr: 'Aktif İş Akışı',
@@ -363,7 +332,6 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
   },
   {
     id: 'modular-discord-bots',
-    index: '05',
     name: 'Modular Discord Bots',
     tagline: {
       tr: 'Modüler komut ve topluluk ekonomi altyapısı',
@@ -376,92 +344,12 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     stack: ['Node.js', 'JavaScript', 'discord.js'],
     url: 'https://github.com/burakyurday/discord-economy-bot',
     urlLabel: {
-      tr: 'GitHub Deposu',
-      en: 'GitHub Repository',
+      tr: 'GitHub',
+      en: 'GitHub',
     },
     status: {
       tr: 'Açık Kaynak',
       en: 'Open Source',
-    },
-  },
-];
-
-export const CAPABILITIES: ServiceCapability[] = [
-  {
-    id: 'brand-prepress',
-    index: '01',
-    title: {
-      tr: 'Marka Kimliği & Baskı Öncesi',
-      en: 'Brand Identity & Pre-Press',
-    },
-    subtitle: {
-      tr: 'Görsel sistemler, editoryal düzen ve reprografi hassasiyeti',
-      en: 'Visual systems, editorial layout, and reprographic accuracy',
-    },
-    description: {
-      tr: 'Logo tasarımı, ambalaj etiketleri, basılı yayınlar ve endüstriyel baskı hatlarına hazır renk ayrımı ile teknik dosya hazırlığı.',
-      en: 'Logo systems, packaging labels, editorial layouts, and color-separated technical artwork prepared for reliable print production.',
-    },
-    tags: ['Logo & Identity', 'Editorial', 'Packaging', 'Pre-Press'],
-    variant: 'wide',
-  },
-  {
-    id: 'ui-frontend',
-    index: '02',
-    title: {
-      tr: 'UI/UX & Frontend Mühendisliği',
-      en: 'UI/UX & Frontend Engineering',
-    },
-    subtitle: {
-      tr: 'Tasarım sistemlerinden hızlı web arayüzlerine',
-      en: 'From component systems to production web interfaces',
-    },
-    description: {
-      tr: 'Figma’da kurgulanan tipografi ve bileşen mimarisini React, Next.js ve TypeScript ile erişilebilir ve bakımı kolay arayüzlere dönüştürme.',
-      en: 'Translating Figma typography and component architecture into responsive, maintainable interfaces with React, Next.js, and TypeScript.',
-    },
-    tags: ['Figma', 'Next.js', 'React', 'TypeScript'],
-    variant: 'medium',
-  },
-  {
-    id: 'desktop-automation',
-    index: '03',
-    title: {
-      tr: 'Masaüstü & Otomasyon Araçları',
-      en: 'Desktop & Automation Tools',
-    },
-    subtitle: {
-      tr: 'Yaratıcı iş akışları için odaklı yazılımlar',
-      en: 'Focused software for practical creative workflows',
-    },
-    description: {
-      tr: 'Dosya senkronizasyonu, yerel veritabanları ve tekrarlayan ekip süreçleri için Rust, Tauri, SQLite ve Python tabanlı araç geliştirme.',
-      en: 'Custom utilities for file synchronization, local persistence, and team automation built with Rust, Tauri, SQLite, and Python.',
-    },
-    tags: ['Rust', 'Tauri', 'SQLite', 'Python'],
-    variant: 'medium',
-  },
-  {
-    id: 'mutfak-ajans-studio',
-    index: '04',
-    title: {
-      tr: 'Mutfak Ajans',
-      en: 'Mutfak Ajans',
-    },
-    subtitle: {
-      tr: 'Kurucu Stüdyo · Tasarım & Dijital Ürünler',
-      en: 'Founder Studio · Design & Digital Products',
-    },
-    description: {
-      tr: 'Marka kimliği, web platformları ve yaratıcı ekipler için pratik yazılım ürünlerini tek çatı altında üreten bağımsız stüdyo.',
-      en: 'Independent creative and software studio uniting brand identity, web platforms, and practical tools built for modern teams.',
-    },
-    tags: ['Brand Systems', 'Web & CMS', 'Creative Tools', 'İzmir'],
-    variant: 'tall',
-    ctaUrl: 'https://mutfakajans.com.tr',
-    ctaLabel: {
-      tr: 'mutfakajans.com.tr',
-      en: 'mutfakajans.com.tr',
     },
   },
 ];
@@ -584,7 +472,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     },
     issuer: 'Halk Eğitim Merkezi',
     date: { tr: '2025', en: '2025' },
-    credentialId: 'MEB-HEM · 2025-01',
+    credentialId: 'MEB-HEM · 2025',
   },
   {
     id: 'hem-robotik-kodlama',
@@ -594,7 +482,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     },
     issuer: 'Halk Eğitim Merkezi',
     date: { tr: '2025', en: '2025' },
-    credentialId: 'MEB-HEM · 2025-02',
+    credentialId: 'MEB-HEM · 2025',
   },
   {
     id: 'hem-sistem-bakim',
@@ -604,7 +492,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     },
     issuer: 'Halk Eğitim Merkezi',
     date: { tr: '2025', en: '2025' },
-    credentialId: 'MEB-HEM · 2025-03',
+    credentialId: 'MEB-HEM · 2025',
   },
   {
     id: 'hem-ilk-yardim',
@@ -614,7 +502,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     },
     issuer: 'Halk Eğitim Merkezi',
     date: { tr: '2025', en: '2025' },
-    credentialId: 'MEB-HEM · 2025-04',
+    credentialId: 'MEB-HEM · 2025',
   },
 ];
 

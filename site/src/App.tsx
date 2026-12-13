@@ -1,21 +1,53 @@
-import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { useEffect } from 'react';
+import Lenis from 'lenis';
+import { AboutExperience } from './components/AboutExperience';
 import { DesignGallery } from './components/DesignGallery';
 import { EngineeringShowcase } from './components/EngineeringShowcase';
-import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { Footer } from './components/Footer';
-import { HairlineStage } from './components/HairlineStage';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { ServicesBento } from './components/ServicesBento';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 
 function PortfolioShell() {
   const { t } = useLanguage();
 
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      typeof window.matchMedia !== 'function'
+    ) {
+      return;
+    }
+
+    const shouldEnableLenis = window.matchMedia(
+      '(pointer: fine) and (prefers-reduced-motion: no-preference)',
+    ).matches;
+
+    if (!shouldEnableLenis) {
+      return;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (time) => Math.min(1, 1.001 - Math.pow(2, -10 * time)),
+      smoothWheel: true,
+      anchors: true,
+      allowNestedScroll: true,
+      autoRaf: true,
+    });
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+
   return (
-    <div className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <div className="paper-grain" aria-hidden="true" />
+
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-control)] focus:bg-[var(--color-accent)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-[var(--color-on-accent)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--color-focus)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-4 focus:z-50 focus:rounded-[2px] focus:bg-[var(--ink)] focus:px-4 focus:py-2.5 focus:text-[13px] focus:font-medium focus:text-[var(--bg)]"
       >
         {t.a11y.skipToContent}
       </a>
@@ -26,9 +58,7 @@ function PortfolioShell() {
         <Hero />
         <DesignGallery />
         <EngineeringShowcase />
-        <ServicesBento />
-        <HairlineStage />
-        <ExperienceTimeline />
+        <AboutExperience />
       </main>
 
       <Footer />

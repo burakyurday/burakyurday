@@ -1,215 +1,319 @@
-import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { PROFILE } from '../data/portfolio';
 import { useLanguage, type Locale } from '../context/LanguageContext';
-import { Button } from './ui/Primitives';
 
-interface NavLinkItem {
+interface NavDestination {
   id: string;
   href: string;
-  index: string;
   label: string;
 }
 
 export function Navbar() {
   const { locale, setLocale, t } = useLanguage();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [curtainEntered, setCurtainEntered] = useState(false);
 
-  const navLinks: NavLinkItem[] = [
-    { id: 'design', href: '#design', index: '01', label: t.nav.design },
-    { id: 'engineering', href: '#engineering', index: '02', label: t.nav.engineering },
-    { id: 'craft', href: '#craft', index: '03', label: t.nav.craft },
-    { id: 'experience', href: '#experience', index: '04', label: t.nav.experience },
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  const links: NavDestination[] = [
+    { id: 'work', href: '#work', label: t.nav.work },
+    { id: 'code', href: '#code', label: t.nav.code },
+    { id: 'about', href: '#about', label: t.nav.about },
+    { id: 'contact', href: '#contact', label: t.nav.contact },
+  ];
+
+  const externalLinks = [
+    { label: 'Behance', href: PROFILE.links.behance },
+    { label: 'GitHub', href: PROFILE.links.github },
+    { label: 'LinkedIn', href: PROFILE.links.linkedin },
+    { label: 'Mutfak Ajans', href: PROFILE.links.agency },
   ];
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    const updateScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    updateScroll();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    return () => window.removeEventListener('scroll', updateScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) {
+      setCurtainEntered(false);
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const frameId = window.requestAnimationFrame(() => {
+      setCurtainEntered(true);
+      closeButtonRef.current?.focus();
+    });
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setMobileOpen(false);
+        setMenuOpen(false);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileOpen]);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      menuButtonRef.current?.focus({ preventScroll: true });
+    };
+  }, [menuOpen]);
 
   const handleSelectLocale = (next: Locale) => {
     setLocale(next);
   };
 
-  const wordmarkBase = PROFILE.mark.endsWith('.')
-    ? PROFILE.mark.slice(0, -1)
-    : PROFILE.mark;
-  const wordmarkHasDot = PROFILE.mark.endsWith('.');
-
   return (
-    <header
-      className="sticky top-0 z-40 border-b border-[var(--color-paper-border)] backdrop-blur-md"
-      style={{
-        backgroundColor: 'color-mix(in oklch, var(--color-paper) 90%, transparent)',
-      }}
-    >
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 lg:px-8">
-        {/* Left: Wordmark + quiet location */}
-        <div className="flex min-w-0 items-center gap-3">
+    <>
+      <header
+        className={[
+          'fixed inset-x-0 top-0 z-30 border-b transition-[background-color,border-color] duration-300 ease-[var(--ease-expo)]',
+          scrolled
+            ? 'border-[var(--rule)] backdrop-blur-md'
+            : 'border-transparent',
+        ].join(' ')}
+        style={{
+          backgroundColor: scrolled
+            ? 'color-mix(in oklch, var(--bg) 92%, transparent)'
+            : 'transparent',
+        }}
+      >
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
           <a
             href="#top"
-            className="font-display not-italic shrink-0 whitespace-nowrap text-[20px] font-semibold tracking-[-0.03em] text-[var(--color-ink)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:text-[var(--color-accent-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] sm:text-[22px]"
+            className="whitespace-nowrap text-[15px] font-medium tracking-[-0.02em] text-[var(--ink)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--accent)]"
           >
-            {wordmarkBase}
-            {wordmarkHasDot ? (
-              <span className="text-[var(--color-accent)]">.</span>
-            ) : null}
+            {PROFILE.name}
           </a>
 
-          <span
-            className="hidden items-center gap-2 border-l border-[var(--color-paper-border)] pl-3 sm:inline-flex"
-            aria-label={t.nav.locationShort}
-          >
-            <span
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-ink-muted)]"
-              aria-hidden="true"
-            />
-            <span className="font-mono-tabular whitespace-nowrap text-xs text-[var(--color-ink-muted)]">
-              {t.nav.locationShort}
-            </span>
-          </span>
-        </div>
-
-        {/* Center (md+): N5 Floating hairline pill */}
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-1 rounded-[var(--radius-pill)] border border-[var(--color-paper-border)] bg-[var(--color-paper-card)] p-1 md:flex"
-        >
-          {navLinks.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              className="whitespace-nowrap rounded-[var(--radius-pill)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--color-ink-secondary)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--color-paper-2)] hover:text-[var(--color-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Right (md+): TR | EN segmented toggle + Contact CTA */}
-        <div className="hidden shrink-0 items-center gap-2.5 md:flex">
-          <div
-            role="group"
-            aria-label={t.nav.languageSwitchLabel}
-            className="inline-flex items-center rounded-[var(--radius-control)] border border-[var(--color-paper-border)] bg-[var(--color-paper-2)] p-0.5"
-          >
-            {(['tr', 'en'] as const).map((code) => {
-              const active = locale === code;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => handleSelectLocale(code)}
-                  aria-pressed={active}
-                  className={[
-                    'font-mono-tabular h-8 cursor-pointer whitespace-nowrap rounded-[8px] border px-2.5 text-xs font-medium',
-                    'transition-[background-color,color,border-color] duration-[var(--dur-fast)] ease-[var(--ease-out)]',
-                    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]',
-                    active
-                      ? 'border-[var(--color-paper-border)] bg-[var(--color-paper-card)] text-[var(--color-ink)]'
-                      : 'border-transparent bg-transparent text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]',
-                  ].join(' ')}
+          {/* Desktop Navigation */}
+          <div className="hidden items-center gap-8 md:flex">
+            <nav aria-label="Primary" className="flex items-center gap-8">
+              {links.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  className="editorial-link whitespace-nowrap text-[14px] text-[var(--ink-2)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--ink)]"
                 >
-                  {code.toUpperCase()}
-                </button>
-              );
-            })}
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <div
+              role="group"
+              aria-label={t.nav.languageSwitchLabel}
+              className="font-mono-tabular inline-flex items-center gap-1.5 border-l border-[var(--rule)] pl-6 text-[12px]"
+            >
+              <button
+                type="button"
+                onClick={() => handleSelectLocale('tr')}
+                aria-pressed={locale === 'tr'}
+                className={[
+                  'cursor-pointer whitespace-nowrap transition-colors duration-[var(--dur-fast)]',
+                  locale === 'tr'
+                    ? 'font-medium text-[var(--ink)] underline decoration-[var(--ink)] underline-offset-4'
+                    : 'text-[var(--ink-3)] hover:text-[var(--ink)]',
+                ].join(' ')}
+              >
+                TR
+              </button>
+              <span className="select-none text-[var(--ink-3)]" aria-hidden="true">
+                /
+              </span>
+              <button
+                type="button"
+                onClick={() => handleSelectLocale('en')}
+                aria-pressed={locale === 'en'}
+                className={[
+                  'cursor-pointer whitespace-nowrap transition-colors duration-[var(--dur-fast)]',
+                  locale === 'en'
+                    ? 'font-medium text-[var(--ink)] underline decoration-[var(--ink)] underline-offset-4'
+                    : 'text-[var(--ink-3)] hover:text-[var(--ink)]',
+                ].join(' ')}
+              >
+                EN
+              </button>
+            </div>
           </div>
 
-          <Button href="#contact" variant="primary" size="sm">
-            {t.nav.contact}
-          </Button>
-        </div>
+          {/* Mobile Controls */}
+          <div className="flex items-center gap-4 md:hidden">
+            <div
+              role="group"
+              aria-label={t.nav.languageSwitchLabel}
+              className="font-mono-tabular inline-flex items-center gap-1 text-[12px]"
+            >
+              <button
+                type="button"
+                onClick={() => handleSelectLocale('tr')}
+                aria-pressed={locale === 'tr'}
+                className={[
+                  'inline-flex min-h-[44px] cursor-pointer items-center px-0.5 whitespace-nowrap transition-colors duration-[var(--dur-fast)]',
+                  locale === 'tr'
+                    ? 'font-medium text-[var(--ink)] underline decoration-[var(--ink)] underline-offset-4'
+                    : 'text-[var(--ink-3)]',
+                ].join(' ')}
+              >
+                TR
+              </button>
+              <span className="select-none text-[var(--ink-3)]" aria-hidden="true">
+                /
+              </span>
+              <button
+                type="button"
+                onClick={() => handleSelectLocale('en')}
+                aria-pressed={locale === 'en'}
+                className={[
+                  'inline-flex min-h-[44px] cursor-pointer items-center px-0.5 whitespace-nowrap transition-colors duration-[var(--dur-fast)]',
+                  locale === 'en'
+                    ? 'font-medium text-[var(--ink)] underline decoration-[var(--ink)] underline-offset-4'
+                    : 'text-[var(--ink-3)]',
+                ].join(' ')}
+              >
+                EN
+              </button>
+            </div>
 
-        {/* Mobile (< md): Menu toggle */}
-        <div className="flex shrink-0 items-center md:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius-control)] border border-[var(--color-paper-border-strong)] bg-[var(--color-paper-card)] text-[var(--color-ink)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--color-paper-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
-          >
-            {mobileOpen ? (
-              <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            ) : (
-              <Menu className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            )}
-          </button>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu-curtain"
+              className="inline-flex min-h-[44px] cursor-pointer items-center px-1 whitespace-nowrap text-[14px] font-medium text-[var(--ink)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--accent)]"
+            >
+              {t.nav.menu}
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile full-width dropdown drawer */}
-      {mobileOpen ? (
+      {/* Mobile Full-Screen Carbon Curtain */}
+      {menuOpen ? (
         <div
-          id="mobile-nav-drawer"
-          className="border-t border-[var(--color-paper-border)] bg-[var(--color-paper-card)] px-4 py-4 md:hidden"
+          id="mobile-menu-curtain"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.nav.menu}
+          data-lenis-prevent
+          className="fixed inset-0 z-50 flex h-[100dvh] flex-col justify-between bg-[var(--footer-bg)] px-6 py-5 text-[var(--footer-ink)] md:hidden"
         >
-          <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {navLinks.map((item) => (
+          {/* Curtain Top Bar */}
+          <div className="flex h-11 items-center justify-between border-b border-[var(--footer-rule)] pb-4">
+            <a
+              href="#top"
+              onClick={() => setMenuOpen(false)}
+              className="whitespace-nowrap text-[15px] font-medium tracking-[-0.02em] text-[var(--footer-ink)]"
+            >
+              {PROFILE.name}
+            </a>
+
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex min-h-[44px] cursor-pointer items-center px-1 whitespace-nowrap text-[14px] font-medium text-[var(--footer-ink-2)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--footer-ink)]"
+            >
+              {t.nav.close}
+            </button>
+          </div>
+
+          {/* Staggered Switzer Navigation */}
+          <nav aria-label="Mobile" className="flex flex-col gap-3 py-8">
+            {links.map((item, idx) => (
               <a
                 key={item.id}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] items-center justify-between gap-3 rounded-[var(--radius-control)] px-3 text-sm font-medium text-[var(--color-ink)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--color-paper-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
+                onClick={() => setMenuOpen(false)}
+                style={{ transitionDelay: `${idx * 30}ms` }}
+                className={[
+                  'w-fit whitespace-nowrap text-[clamp(2.25rem,11vw,2.75rem)] font-medium leading-[1.08] tracking-[-0.035em] text-[var(--footer-ink)]',
+                  'transition-[opacity,transform,color] duration-300 ease-[var(--ease-expo)] hover:text-[var(--footer-accent)]',
+                  curtainEntered
+                    ? 'translate-y-0 opacity-100'
+                    : 'translate-y-4 opacity-0',
+                ].join(' ')}
               >
-                <span className="whitespace-nowrap">{item.label}</span>
-                <span className="font-mono-tabular text-xs text-[var(--color-ink-muted)]">
-                  {item.index}
-                </span>
+                {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-paper-border)] pt-4">
-            <div
-              role="group"
-              aria-label={t.nav.languageSwitchLabel}
-              className="inline-flex items-center rounded-[var(--radius-control)] border border-[var(--color-paper-border)] bg-[var(--color-paper-2)] p-0.5"
+          {/* Curtain Footer: Direct Email + Socials + Locale */}
+          <div className="flex flex-col gap-4 border-t border-[var(--footer-rule)] pt-5">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="w-fit break-all text-[14px] text-[var(--footer-ink)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--footer-accent)]"
             >
-              {(['tr', 'en'] as const).map((code) => {
-                const active = locale === code;
-                return (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => handleSelectLocale(code)}
-                    aria-pressed={active}
-                    className={[
-                      'font-mono-tabular h-9 cursor-pointer whitespace-nowrap rounded-[8px] border px-3 text-xs font-medium',
-                      'transition-[background-color,color,border-color] duration-[var(--dur-fast)] ease-[var(--ease-out)]',
-                      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]',
-                      active
-                        ? 'border-[var(--color-paper-border)] bg-[var(--color-paper-card)] text-[var(--color-ink)]'
-                        : 'border-transparent bg-transparent text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]',
-                    ].join(' ')}
-                  >
-                    {code.toUpperCase()}
-                  </button>
-                );
-              })}
-            </div>
+              {PROFILE.email}
+            </a>
 
-            <Button
-              href="#contact"
-              variant="primary"
-              size="sm"
-              onClick={() => setMobileOpen(false)}
-            >
-              {t.nav.contact}
-            </Button>
+            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 text-[13px] text-[var(--footer-ink-2)]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                {externalLinks.map((ext) => (
+                  <a
+                    key={ext.label}
+                    href={ext.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="whitespace-nowrap transition-colors duration-[var(--dur-fast)] hover:text-[var(--footer-ink)]"
+                  >
+                    {ext.label} ↗
+                  </a>
+                ))}
+              </div>
+
+              <div
+                role="group"
+                aria-label={t.nav.languageSwitchLabel}
+                className="font-mono-tabular inline-flex items-center gap-1.5 text-[12px]"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleSelectLocale('tr')}
+                  aria-pressed={locale === 'tr'}
+                  className={[
+                    'cursor-pointer whitespace-nowrap transition-colors duration-[var(--dur-fast)]',
+                    locale === 'tr'
+                      ? 'font-medium text-[var(--footer-ink)] underline underline-offset-4'
+                      : 'text-[var(--footer-ink-3)]',
+                  ].join(' ')}
+                >
+                  TR
+                </button>
+                <span className="select-none text-[var(--footer-ink-3)]" aria-hidden="true">
+                  /
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleSelectLocale('en')}
+                  aria-pressed={locale === 'en'}
+                  className={[
+                    'cursor-pointer whitespace-nowrap transition-colors duration-[var(--dur-fast)]',
+                    locale === 'en'
+                      ? 'font-medium text-[var(--footer-ink)] underline underline-offset-4'
+                      : 'text-[var(--footer-ink-3)]',
+                  ].join(' ')}
+                >
+                  EN
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       ) : null}
-    </header>
+    </>
   );
 }
