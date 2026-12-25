@@ -1,49 +1,66 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Copy, Menu, Search } from 'lucide-react';
-import { DESIGN_WORKS, PROFILE, type DesignWork } from './data/portfolio';
+import { useCallback, useEffect, useState } from 'react';
+import Lenis from 'lenis';
+import { DESIGN_WORKS, type DesignWork } from './data/portfolio';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
-import type { NavTab } from './i18n/translations';
-import { AboutExperience } from './components/AboutExperience';
-import { CommandPalette } from './components/CommandPalette';
-import { ContactView } from './components/ContactView';
-import { DesignGallery } from './components/DesignGallery';
-import { EngineeringShowcase } from './components/EngineeringShowcase';
-import { HomeDashboard } from './components/HomeDashboard';
+import { AboutTimeline } from './components/AboutTimeline';
+import { FolderProjects } from './components/FolderProjects';
+import { IdentityStage } from './components/IdentityStage';
+import { OrbitHero } from './components/OrbitHero';
 import { ProjectModal } from './components/ProjectModal';
-import { Sidebar } from './components/Sidebar';
+import { TopNav } from './components/TopNav';
+import { WorkIndex } from './components/WorkIndex';
 
-const VALID_TABS: NavTab[] = ['home', 'work', 'code', 'about', 'contact'];
+const THEME_KEY = 'burakyurday-theme';
 
-function getTabFromHash(): NavTab {
-  if (typeof window === 'undefined') return 'home';
-  const raw = window.location.hash.replace('#', '').trim().toLowerCase();
-  if (VALID_TABS.includes(raw as NavTab)) return raw as NavTab;
-  return 'home';
+function getInitialTheme(): 'dark' | 'light' {
+  if (typeof window === 'undefined') return 'dark';
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // ignore storage access issues
+  }
+  return 'dark';
 }
 
 function PortfolioShell() {
-  const { locale, toggleLocale, t } = useLanguage();
-  const [activeTab, setActiveTab] = useState<NavTab>(getTabFromHash);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
+  const { t } = useLanguage();
+  const [theme, setTheme] = useState<'dark' | 'light'>(getInitialTheme);
   const [activeWork, setActiveWork] = useState<DesignWork | null>(null);
   const [modalScope, setModalScope] = useState<DesignWork[]>(DESIGN_WORKS);
-  const [copied, setCopied] = useState(false);
-  const [toastMsg, setToastMsg] = useState('');
-  const stageScrollRef = useRef<HTMLElement | null>(null);
 
-  const showToast = useCallback((msg: string) => {
-    setToastMsg(msg);
-    window.clearTimeout((showToast as unknown as { _t?: number })._t);
-    (showToast as unknown as { _t?: number })._t = window.setTimeout(() => {
-      setToastMsg('');
-    }, 2600);
-  }, []);
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#050811' : '#f1f0ec');
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
 
-  const handleSelectTab = useCallback((tab: NavTab) => {
-    setActiveTab(tab);
-    window.history.replaceState(null, '', tab === 'home' ? '#' : `#${tab}`);
-    stageScrollRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      typeof window.matchMedia !== 'function'
+    ) {
+      return;
+    }
+    const ok = window.matchMedia(
+      '(pointer: fine) and (prefers-reduced-motion: no-preference)',
+    ).matches;
+    if (!ok) return;
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (time) => Math.min(1, 1.001 - Math.pow(2, -10 * time)),
+      smoothWheel: true,
+      anchors: true,
+      allowNestedScroll: true,
+      autoRaf: true,
+    });
+    return () => lenis.destroy();
   }, []);
 
   const handleOpenWork = useCallback(
@@ -54,142 +71,27 @@ function PortfolioShell() {
     [],
   );
 
-  const handleCopyEmail = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      showToast(t.contact.copied + ': ' + PROFILE.email);
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      showToast(PROFILE.email);
-    }
-  }, [showToast, t.contact.copied]);
-
-  useEffect(() => {
-    const onHash = () => setActiveTab(getTabFromHash());
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (activeTab === 'home') {
-          const el = document.getElementById('home-command-input');
-          if (el) {
-            el.focus();
-            return;
-          }
-        }
-        setPaletteOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [activeTab]);
-
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden">
-      {/* Full-bleed atmospheric cobalt sky & sunlit golden clouds */}
-      <div className="sky-backdrop" aria-hidden="true" />
-      <div className="sky-scrim" aria-hidden="true" />
-
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-[#062572]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[var(--cta-bg)] focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-[var(--cta-ink)]"
       >
         {t.a11y.skipToContent}
       </a>
 
-      {/* App Shell: Left Glass Sidebar + Scrollable Stage */}
-      <div className="relative z-10 flex h-full w-full gap-4 p-0 lg:p-3.5">
-        <Sidebar
-          activeTab={activeTab}
-          mobileOpen={mobileOpen}
-          onSelectTab={handleSelectTab}
-          onCloseMobile={() => setMobileOpen(false)}
-        />
-
-        <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-none lg:rounded-[22px]">
-          {/* Floating top-right circular utility buttons (matching reference screenshot) */}
-          <div className="pointer-events-none absolute top-3 right-3 left-3 z-20 flex items-center justify-between lg:left-auto">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label={t.nav.menu}
-              className="circle-btn pointer-events-auto lg:hidden"
-            >
-              <Menu className="h-[18px] w-[18px]" strokeWidth={1.6} />
-            </button>
-
-            <div className="pointer-events-auto ml-auto flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setPaletteOpen(true)}
-                aria-label={t.nav.search}
-                title={t.nav.search}
-                className="circle-btn"
-              >
-                <Search className="h-4 w-4" strokeWidth={1.6} />
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                aria-label={t.nav.copyEmail}
-                title={PROFILE.email}
-                className="circle-btn"
-              >
-                {copied ? (
-                  <Check className="h-4 w-4 text-[var(--green)]" strokeWidth={1.9} />
-                ) : (
-                  <Copy className="h-4 w-4" strokeWidth={1.6} />
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleLocale}
-                aria-label={t.nav.languageSwitchLabel}
-                className="circle-btn font-mono-tabular w-auto px-3 text-[11px] font-medium tracking-[0.06em]"
-              >
-                {locale === 'tr' ? 'EN' : 'TR'}
-              </button>
-            </div>
-          </div>
-
-          <main
-            id="main-content"
-            ref={stageScrollRef}
-            className="h-full w-full overflow-x-hidden overflow-y-auto"
-          >
-            {activeTab === 'home' ? (
-              <HomeDashboard
-                onSelectTab={handleSelectTab}
-                onOpenWork={(w) => handleOpenWork(w, DESIGN_WORKS)}
-                onCopyEmail={handleCopyEmail}
-              />
-            ) : null}
-            {activeTab === 'work' ? (
-              <DesignGallery onOpenWork={handleOpenWork} />
-            ) : null}
-            {activeTab === 'code' ? <EngineeringShowcase /> : null}
-            {activeTab === 'about' ? <AboutExperience /> : null}
-            {activeTab === 'contact' ? (
-              <ContactView copied={copied} onCopyEmail={handleCopyEmail} />
-            ) : null}
-          </main>
-        </div>
-      </div>
-
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        onSelectTab={handleSelectTab}
-        onOpenWork={(w) => handleOpenWork(w, DESIGN_WORKS)}
-        onCopyEmail={handleCopyEmail}
+      <TopNav
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       />
+
+      <main id="main-content">
+        <OrbitHero onOpenWork={(w) => handleOpenWork(w, DESIGN_WORKS)} />
+        <IdentityStage />
+        <WorkIndex onOpenWork={handleOpenWork} />
+        <FolderProjects />
+        <AboutTimeline />
+      </main>
 
       <ProjectModal
         works={modalScope}
@@ -197,16 +99,6 @@ function PortfolioShell() {
         onSelectWork={(w) => setActiveWork(w)}
         onClose={() => setActiveWork(null)}
       />
-
-      {/* Toast feedback */}
-      {toastMsg ? (
-        <div
-          role="status"
-          className="fixed right-5 bottom-5 z-50 rounded-xl border border-white/25 border-l-[3px] border-l-[var(--green)] bg-[#0a1c48]/94 px-4 py-2.5 text-[13px] font-medium text-white shadow-[0_14px_36px_rgba(2,10,38,0.5)] backdrop-blur-xl"
-        >
-          {toastMsg}
-        </div>
-      ) : null}
     </div>
   );
 }

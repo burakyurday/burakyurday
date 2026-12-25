@@ -1,43 +1,49 @@
-/* Burak Yurday Studio Shell · Surface: Cobalt Sky + Frosted Dark-Blue Glass · Type: Plus Jakarta Sans / Geist Mono */
+/* Burak Yurday · Dual-Theme Cinematic Portfolio Tokens (Obsidian + Electric Cobalt / Gallery Paper) */
 
-:root {
-  --cobalt-deep: #062572;
-  --cobalt-mid: #0d43b5;
-  --cobalt-bright: #1f64e0;
-  --gold-warm: #f5c38b;
-
-  --glass-sidebar: rgba(8, 36, 112, 0.44);
-  --glass-card: rgba(11, 24, 58, 0.48);
-  --glass-card-hover: rgba(16, 36, 86, 0.64);
-  --glass-panel: rgba(9, 21, 52, 0.7);
-  --glass-panel-strong: rgba(7, 18, 48, 0.86);
-  --glass-input: rgba(12, 42, 118, 0.44);
-
-  --border-soft: rgba(255, 255, 255, 0.14);
-  --border-strong: rgba(255, 255, 255, 0.25);
-  --border-active: rgba(168, 210, 255, 0.56);
-
-  --text: #ffffff;
-  --text-soft: rgba(255, 255, 255, 0.85);
-  --muted: rgba(226, 236, 255, 0.7);
-  --accent: #68b5ff;
-  --accent-warm: #f5b971;
-  --green: #4ade9d;
-
-  --shadow-glass: 0 22px 56px rgba(3, 14, 48, 0.38);
-  --shadow-card: 0 12px 32px rgba(4, 16, 52, 0.28);
-
-  --radius-xl: 22px;
-  --radius-lg: 18px;
-  --radius-md: 14px;
-  --radius-sm: 10px;
-
+:root,
+html[data-theme='dark'] {
+  --bg: #04070f;
+  --bg-elev: #091022;
+  --surface: rgba(14, 24, 52, 0.56);
+  --surface-strong: rgba(10, 18, 38, 0.88);
+  --pill-bg: rgba(12, 20, 42, 0.58);
+  --text: #f5f7fc;
+  --text-2: rgba(226, 234, 250, 0.76);
+  --text-3: rgba(190, 206, 238, 0.52);
+  --rule: rgba(255, 255, 255, 0.1);
+  --rule-strong: rgba(255, 255, 255, 0.22);
+  --cobalt: #2f7bff;
+  --cobalt-deep: #0b3aa3;
+  --cobalt-glow: rgba(47, 123, 255, 0.34);
+  --core-light: rgba(235, 244, 255, 0.96);
+  --core-halo: rgba(74, 146, 255, 0.34);
+  --cta-bg: #f5f7fc;
+  --cta-ink: #050811;
+  --folder-body: linear-gradient(180deg, rgba(24, 34, 62, 0.9) 0%, rgba(9, 13, 26, 0.96) 100%);
+  --folder-tab: rgba(34, 48, 84, 0.92);
   --font-sans: 'Plus Jakarta Sans', 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-editorial: 'Newsreader', Georgia, serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-  --ease-glass: cubic-bezier(0.32, 0.72, 0, 1);
-  --dur-fast: 180ms;
-  --dur-mid: 420ms;
-  --dur-slow: 620ms;
+html[data-theme='light'] {
+  --bg: #f1f0ec;
+  --bg-elev: #ffffff;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --pill-bg: rgba(255, 255, 255, 0.72);
+  --text: #0b1020;
+  --text-2: rgba(15, 22, 42, 0.72);
+  --text-3: rgba(15, 22, 42, 0.5);
+  --rule: rgba(11, 16, 32, 0.1);
+  --rule-strong: rgba(11, 16, 32, 0.22);
+  --cobalt: #1858d6;
+  --cobalt-deep: #0b3aa3;
+  --cobalt-glow: rgba(24, 88, 214, 0.18);
+  --core-light: rgba(255, 255, 255, 1);
+  --core-halo: rgba(24, 88, 214, 0.2);
+  --cta-bg: #0b1020;
+  --cta-ink: #f8f9fc;
+  --folder-body: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 238, 248, 0.96) 100%);
+  --folder-tab: rgba(226, 233, 246, 0.96);
 }
