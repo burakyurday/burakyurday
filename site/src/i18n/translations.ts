@@ -1,30 +1,64 @@
 export type Locale = 'tr' | 'en';
 
+export type NavTab = 'home' | 'work' | 'code' | 'about' | 'contact';
+
 export interface Translations {
   a11y: {
     skipToContent: string;
     externalLink: string;
   };
   nav: {
+    home: string;
     work: string;
     code: string;
     about: string;
     contact: string;
+    linksSection: string;
     menu: string;
     close: string;
     languageSwitchLabel: string;
+    available: string;
+    search: string;
+    copyEmail: string;
   };
-  hero: {
-    line1: string;
-    line2: string;
-    bio: string;
-    jumpWork: string;
-    jumpCode: string;
+  home: {
     roleMeta: string;
-    locationLabel: string;
+    greetings: {
+      morning: string;
+      afternoon: string;
+      evening: string;
+      night: string;
+    };
+    sub: string;
+    searchPlaceholder: string;
+    quickWorkSub: string;
+    quickCodeSub: string;
+    quickAgencySub: string;
+    latestEyebrow: string;
+    forYouTitle: string;
+    forYouSub: string;
+    seeAll: string;
+    featuredCodeTitle: string;
+    featuredCodeSub: string;
+    profileTitle: string;
+    profileSub: string;
+    profileBio: string;
+    profileCta: string;
+  };
+  command: {
+    placeholder: string;
+    empty: string;
+    groupNav: string;
+    groupWorks: string;
+    groupCode: string;
+    groupActions: string;
+    actionCopyEmail: string;
+    actionSwitchLang: string;
+    escHint: string;
   };
   work: {
     heading: string;
+    intro: string;
     viewGrid: string;
     viewIndex: string;
     filters: {
@@ -44,10 +78,13 @@ export interface Translations {
   code: {
     heading: string;
     intro: string;
+    featuredBadge: string;
+    stackTitle: string;
     githubLink: string;
   };
   about: {
     heading: string;
+    intro: string;
     portraitAlt: string;
     editorialBio: string;
     practiceTitle: string;
@@ -57,6 +94,19 @@ export interface Translations {
     langsTitle: string;
     agencyNote: string;
     agencyLinkLabel: string;
+  };
+  contact: {
+    heading: string;
+    statement: string;
+    intro: string;
+    emailCardTitle: string;
+    sendEmail: string;
+    copy: string;
+    copied: string;
+    linksTitle: string;
+    localTime: string;
+    availability: string;
+    rights: string;
   };
   footer: {
     statement: string;
@@ -75,25 +125,58 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       externalLink: 'Yeni sekmede açılır',
     },
     nav: {
+      home: 'Ana sayfa',
       work: 'İşler',
       code: 'Yazılım',
       about: 'Hakkında',
       contact: 'İletişim',
+      linksSection: 'BAĞLANTILAR',
       menu: 'Menü',
       close: 'Kapat',
       languageSwitchLabel: 'Dil seçimi',
+      available: 'İzmir · Müsait',
+      search: 'Ara (⌘K)',
+      copyEmail: 'E-postayı kopyala',
     },
-    hero: {
-      line1: 'Tasarım niyeti,',
-      line2: 'yazılım hassasiyeti',
-      bio: 'Grafik tasarım, baskı öncesi reprografi ve yazılım geliştirme kesişiminde çalışan kreatif geliştirici. SAUERESSIG bünyesinde reprografi pratiğini sürdürürken Mutfak Ajans çatısı altında web platformları ve masaüstü araçlar üretiyor.',
-      jumpWork: 'Seçili çalışmalar',
-      jumpCode: 'Yazılım ve araçlar',
-      roleMeta: 'Tasarım · Baskı Öncesi · Yazılım',
-      locationLabel: 'İzmir, Türkiye',
+    home: {
+      roleMeta: 'TASARIM · REPROGRAFİ · YAZILIM',
+      greetings: {
+        morning: 'Günaydın. Ben Burak.',
+        afternoon: 'İyi günler. Ben Burak.',
+        evening: 'İyi akşamlar. Ben Burak.',
+        night: 'İyi geceler. Ben Burak.',
+      },
+      sub: 'Bugün neyi incelemek istersin?',
+      searchPlaceholder: 'İş, proje veya araç ara',
+      quickWorkSub: '8 seçili tasarım çalışması',
+      quickCodeSub: '5 yazılım & açık kaynak',
+      quickAgencySub: 'Ajans vitrini & CMS',
+      latestEyebrow: 'Son çalışmadan',
+      forYouTitle: 'Senin için',
+      forYouSub: 'Öne çıkan marka, editoryal ve baskı işleri',
+      seeAll: 'Tümünü gör',
+      featuredCodeTitle: 'Yazılım & Araçlar',
+      featuredCodeSub: 'Rust, Tauri, React ve otomasyon projeleri',
+      profileTitle: 'Kısa Profil',
+      profileSub: 'SAUERESSIG Group · Mutfak Ajans',
+      profileBio:
+        'Baskı öncesi reprografi disiplini ile web ve masaüstü yazılım mühendisliğini aynı çizgide buluşturuyorum.',
+      profileCta: 'Hakkında',
+    },
+    command: {
+      placeholder: 'Tasarım işi, yazılım projesi veya bölüm ara...',
+      empty: 'Eşleşen sonuç bulunamadı.',
+      groupNav: 'Sayfalar',
+      groupWorks: 'Tasarım İşleri',
+      groupCode: 'Yazılım Projeleri',
+      groupActions: 'Hızlı İşlemler',
+      actionCopyEmail: 'E-posta adresini kopyala',
+      actionSwitchLang: 'Dili İngilizce yap (EN)',
+      escHint: 'ESC ile kapat',
     },
     work: {
       heading: 'Seçili işler',
+      intro: 'Marka kimliği, editoryal mizanpaj, ambalaj ve baskı odaklı seçki.',
       viewGrid: 'Izgara',
       viewIndex: 'Liste',
       filters: {
@@ -114,10 +197,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       heading: 'Yazılım',
       intro:
         'Yaratıcı ekipler, yayın akışları ve günlük üretim süreçleri için geliştirilen masaüstü uygulamaları, web platformları ve otomasyonlar.',
+      featuredBadge: 'Öne Çıkan Proje',
+      stackTitle: 'Çekirdek Teknoloji & Araçlar',
       githubLink: 'github.com/burakyurday',
     },
     about: {
       heading: 'Hakkında',
+      intro: 'İzmir merkezli grafik tasarımcı, reprograf ve kreatif geliştirici.',
       portraitAlt: 'M. Burak Yurday portresi',
       editorialBio:
         'Baskı öncesi reprografi disiplini ile yazılım mühendisliğini aynı çizgide buluşturuyorum. Bir ambalaj bıçak izindeki milimetrik hassasiyet ile bir arayüzün ya da Rust tabanlı masaüstü aracının mimarisi benim için aynı özenin devamı.',
@@ -129,6 +215,20 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       agencyNote:
         'Mutfak Ajans çatısı altında marka kimliği, özel içerik sistemleri ve yaratıcı ekipler için dijital araçlar geliştiriyorum.',
       agencyLinkLabel: 'mutfakajans.com.tr',
+    },
+    contact: {
+      heading: 'İletişim',
+      statement: 'Bir proje üzerine konuşalım.',
+      intro:
+        'Marka kimliği, web platformu, baskı öncesi danışmanlık veya yazılım iş birlikleri için doğrudan e-posta gönderebilirsiniz.',
+      emailCardTitle: 'Doğrudan E-posta',
+      sendEmail: 'Mail Gönder',
+      copy: 'Kopyala',
+      copied: 'Kopyalandı',
+      linksTitle: 'Platformlar & Profiller',
+      localTime: 'İzmir, Türkiye',
+      availability: 'Yeni proje ve iş birliklerine açık',
+      rights: '© 2026 M. Burak Yurday',
     },
     footer: {
       statement: 'Bir proje üzerine konuşalım.',
@@ -145,25 +245,58 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       externalLink: 'Opens in a new tab',
     },
     nav: {
+      home: 'Home',
       work: 'Work',
       code: 'Code',
       about: 'About',
       contact: 'Contact',
+      linksSection: 'LINKS',
       menu: 'Menu',
       close: 'Close',
       languageSwitchLabel: 'Language switcher',
+      available: 'İzmir · Available',
+      search: 'Search (⌘K)',
+      copyEmail: 'Copy email',
     },
-    hero: {
-      line1: 'Design with intent,',
-      line2: 'build with purpose',
-      bio: 'Creative developer working across graphic design, pre-press reprography, and software engineering. Practicing industrial pre-press at SAUERESSIG while building web platforms and desktop tools through Mutfak Ajans.',
-      jumpWork: 'Selected works',
-      jumpCode: 'Software & tools',
-      roleMeta: 'Design · Pre-Press · Software',
-      locationLabel: 'İzmir, Turkey',
+    home: {
+      roleMeta: 'DESIGN · PRE-PRESS · SOFTWARE',
+      greetings: {
+        morning: "Good morning. I'm Burak.",
+        afternoon: "Good afternoon. I'm Burak.",
+        evening: "Good evening. I'm Burak.",
+        night: "Good night. I'm Burak.",
+      },
+      sub: 'What would you like to explore today?',
+      searchPlaceholder: 'Search work, projects, or tools',
+      quickWorkSub: '8 selected design works',
+      quickCodeSub: '5 apps & open source',
+      quickAgencySub: 'Agency storefront & CMS',
+      latestEyebrow: 'Latest work',
+      forYouTitle: 'Selected for you',
+      forYouSub: 'Featured brand, editorial, and print craft',
+      seeAll: 'See all',
+      featuredCodeTitle: 'Software & Tools',
+      featuredCodeSub: 'Rust, Tauri, React, and automation builds',
+      profileTitle: 'Snapshot',
+      profileSub: 'SAUERESSIG Group · Mutfak Ajans',
+      profileBio:
+        'Uniting industrial pre-press discipline with modern web and desktop software engineering.',
+      profileCta: 'About',
+    },
+    command: {
+      placeholder: 'Search design work, software, or pages...',
+      empty: 'No matching results found.',
+      groupNav: 'Pages',
+      groupWorks: 'Design Works',
+      groupCode: 'Software Projects',
+      groupActions: 'Quick Actions',
+      actionCopyEmail: 'Copy email address',
+      actionSwitchLang: 'Switch language to Turkish (TR)',
+      escHint: 'Press ESC to close',
     },
     work: {
       heading: 'Selected work',
+      intro: 'Curated archive across brand identity, editorial print, and packaging.',
       viewGrid: 'Grid',
       viewIndex: 'Index',
       filters: {
@@ -184,10 +317,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       heading: 'Code',
       intro:
         'Desktop applications, web platforms, and quiet automation pipelines built for creative teams and practical production workflows.',
+      featuredBadge: 'Featured Build',
+      stackTitle: 'Core Stack & Tools',
       githubLink: 'github.com/burakyurday',
     },
     about: {
       heading: 'About',
+      intro: 'Graphic designer, reprographer, and creative developer based in İzmir.',
       portraitAlt: 'Portrait of M. Burak Yurday',
       editorialBio:
         'I work where pre-press reprography and software engineering meet. The millimetre discipline required on a packaging plate carries straight into how I structure web interfaces and build desktop tools in Rust and TypeScript.',
@@ -199,6 +335,20 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       agencyNote:
         'Through Mutfak Ajans, I design brand identities, custom web platforms, and practical software for creative teams.',
       agencyLinkLabel: 'mutfakajans.com.tr',
+    },
+    contact: {
+      heading: 'Contact',
+      statement: "Let's talk about a project.",
+      intro:
+        'Reach out directly for brand identity, web platforms, pre-press consulting, or creative software collaborations.',
+      emailCardTitle: 'Direct Email',
+      sendEmail: 'Send Email',
+      copy: 'Copy',
+      copied: 'Copied',
+      linksTitle: 'Platforms & Profiles',
+      localTime: 'İzmir, Turkey',
+      availability: 'Open to select projects & collaborations',
+      rights: '© 2026 M. Burak Yurday',
     },
     footer: {
       statement: "Let's talk about a project.",

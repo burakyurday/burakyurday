@@ -1,4 +1,4 @@
-import { useLanguage } from '../context/LanguageContext';
+import { ArrowUpRight } from 'lucide-react';
 import {
   CERTIFICATIONS,
   CORE_STACK,
@@ -6,183 +6,171 @@ import {
   PROFILE,
   TIMELINE_ITEMS,
 } from '../data/portfolio';
-import { useReveal } from '../hooks/useReveal';
+import { useLanguage } from '../context/LanguageContext';
 
 export function AboutExperience() {
   const { t, pick } = useLanguage();
-  const { ref, visible } = useReveal<HTMLDivElement>();
 
   return (
-    <section
-      id="about"
-      aria-labelledby="about-heading"
-      className="scroll-mt-20 mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-32"
-    >
-      <div
-        ref={ref}
-        data-visible={visible}
-        className="reveal-block grid grid-cols-1 gap-12 border-t border-[var(--rule)] pt-8 sm:pt-10 lg:grid-cols-12 lg:gap-12"
-      >
-        {/* Left Column: Archival Portrait & Mutfak Ajans Practice Note */}
-        <div className="min-w-0 lg:col-span-4">
-          <h2
-            id="about-heading"
-            className="mb-6 text-[13px] font-medium tracking-[-0.01em] text-[var(--ink-3)]"
-          >
-            {t.about.heading}
-          </h2>
+    <div className="panel-enter mx-auto w-full max-w-[1140px] px-4 pt-16 pb-16 sm:px-7 lg:px-10 lg:pt-8">
+      <header className="mb-6 pr-0 lg:pr-32">
+        <h1 className="m-0 text-[clamp(2rem,3.6vw,2.65rem)] font-light tracking-[-0.028em] text-white">
+          {t.about.heading}
+        </h1>
+        <p className="mt-1.5 text-[14px] text-white/75">{t.about.intro}</p>
+      </header>
 
-          <figure className="w-full max-w-[260px] sm:max-w-[300px]">
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-[var(--mat)]">
-              <img
-                src={PROFILE.portrait}
-                alt={t.about.portraitAlt}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-top grayscale-[18%] contrast-[1.03]"
-              />
-            </div>
-          </figure>
-
-          <div className="mt-6 max-w-[300px] border-t border-[var(--rule)] pt-5">
-            <p className="font-mono-tabular text-[11px] text-[var(--ink-3)]">
-              {t.about.practiceTitle}
-            </p>
-            <p className="mt-2 text-[14px] leading-[1.6] text-[var(--ink-2)]">
-              {t.about.agencyNote}
-            </p>
-            <div className="mt-3.5">
-              <a
-                href={PROFILE.links.agency}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-link font-mono-tabular text-[13px] text-[var(--ink)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--accent)]"
-              >
-                <span>{t.about.agencyLinkLabel}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+      {/* Top Split: Portrait + Editorial Bio */}
+      <div className="mb-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="double-bezel lg:col-span-4">
+          <div className="double-bezel-inner aspect-[4/5] w-full overflow-hidden">
+            <img
+              src={PROFILE.portrait}
+              alt={t.about.portraitAlt}
+              className="h-full w-full object-cover object-top"
+            />
           </div>
         </div>
 
-        {/* Right Column: Newsreader Editorial Bio, Timeline Ledger & 3-Col Typographic Ledger */}
-        <div className="min-w-0 lg:col-span-8">
-          <p className="font-editorial max-w-[40ch] text-[clamp(1.3rem,2.35vw,1.9rem)] leading-[1.42] tracking-[-0.015em] text-[var(--ink)]">
-            {t.about.editorialBio}
-          </p>
-
-          {/* Experience, Education & Volunteer Ledger */}
-          <div className="mt-12 sm:mt-16">
-            <h3 className="font-mono-tabular pb-4 text-[12px] text-[var(--ink-3)]">
-              {t.about.experienceTitle}
-            </h3>
-
-            <ol className="border-t border-[var(--rule)]">
-              {TIMELINE_ITEMS.map((item) => (
-                <li
-                  key={item.id}
-                  className="grid grid-cols-1 gap-2 border-b border-[var(--rule)] py-6 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-8"
-                >
-                  <span className="font-mono-tabular pt-0.5 text-[12px] text-[var(--ink-3)]">
-                    {pick(item.period)}
-                  </span>
-
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                      <span className="text-[16px] font-medium tracking-[-0.015em] text-[var(--ink)]">
-                        {pick(item.role)}
-                      </span>
-                      <span
-                        className="text-[14px] text-[var(--ink-3)]"
-                        aria-hidden="true"
-                      >
-                        ·
-                      </span>
-                      {item.url ? (
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="editorial-link text-[15px] text-[var(--ink)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--accent)]"
-                        >
-                          <span>{item.organization}</span>
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : (
-                        <span className="text-[15px] text-[var(--ink-2)]">
-                          {item.organization}
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.6] text-[var(--ink-2)]">
-                      {pick(item.summary)}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+        <div className="glass-panel flex flex-col justify-between rounded-[22px] p-6 sm:p-8 lg:col-span-8">
+          <div>
+            <span className="font-mono-tabular inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/8 px-3 py-1 text-[10.5px] uppercase tracking-[0.09em] text-[#f5c38b]">
+              {pick(PROFILE.location)}
+            </span>
+            <h2 className="mt-4 mb-4 text-[clamp(1.35rem,2.4vw,1.95rem)] font-light leading-[1.35] tracking-[-0.02em] text-white">
+              {t.about.editorialBio}
+            </h2>
           </div>
 
-          {/* Bottom 3-Column Typographic Ledger */}
-          <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-14 sm:grid-cols-3">
-            {/* Col 1: Core Stack */}
-            <div className="min-w-0">
-              <h3 className="font-mono-tabular border-b border-[var(--rule)] pb-3 text-[12px] text-[var(--ink-3)]">
-                {t.about.toolsTitle}
-              </h3>
-              <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[14px] text-[var(--ink-2)] sm:grid-cols-1 xl:grid-cols-2">
-                {CORE_STACK.map((tool) => (
-                  <li key={tool} className="min-w-0">
-                    {tool}
-                  </li>
-                ))}
-              </ul>
+          <div className="mt-6 border-t border-white/12 pt-5">
+            <div className="font-mono-tabular mb-2 text-[10.5px] uppercase tracking-[0.1em] text-white/58">
+              {t.about.practiceTitle}
             </div>
-
-            {/* Col 2: Certifications */}
-            <div className="min-w-0">
-              <h3 className="font-mono-tabular border-b border-[var(--rule)] pb-3 text-[12px] text-[var(--ink-3)]">
-                {t.about.certsTitle}
-              </h3>
-              <ul className="mt-3.5 space-y-3">
-                {CERTIFICATIONS.map((cert) => (
-                  <li key={cert.id} className="min-w-0">
-                    <div className="text-[14px] leading-snug text-[var(--ink)]">
-                      {pick(cert.title)}
-                    </div>
-                    <div className="font-mono-tabular mt-0.5 text-[11px] text-[var(--ink-3)]">
-                      {cert.issuer} · {pick(cert.date)}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Col 3: Languages */}
-            <div className="min-w-0">
-              <h3 className="font-mono-tabular border-b border-[var(--rule)] pb-3 text-[12px] text-[var(--ink-3)]">
-                {t.about.langsTitle}
-              </h3>
-              <ul className="mt-3.5 space-y-2.5">
-                {LANGUAGES_SPOKEN.map((language) => (
-                  <li
-                    key={language.name.en}
-                    className="flex items-baseline justify-between gap-3 text-[14px]"
-                  >
-                    <span className="text-[var(--ink)]">
-                      {pick(language.name)}
-                    </span>
-                    <span className="font-mono-tabular shrink-0 text-[12px] text-[var(--ink-3)]">
-                      {pick(language.level)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <p className="m-0 text-[14px] leading-[1.6] text-white/82">
+              {t.about.agencyNote}
+            </p>
+            <a
+              href={PROFILE.links.agency}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-4 inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 py-2 pr-2 pl-4 text-[13px] font-medium text-white transition-colors hover:bg-white/16"
+            >
+              <span>{t.about.agencyLinkLabel}</span>
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/14 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} />
+              </span>
+            </a>
           </div>
         </div>
       </div>
-    </section>
+
+      {/* Experience & Education Timeline */}
+      <section className="glass-panel mb-5 rounded-[20px] p-5 sm:p-7">
+        <h2 className="m-0 mb-4 text-[17px] font-semibold tracking-[-0.015em] text-white">
+          {t.about.experienceTitle}
+        </h2>
+        <div className="flex flex-col">
+          {TIMELINE_ITEMS.map((item, idx) => (
+            <div
+              key={item.id}
+              className={`grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:gap-4 ${
+                idx < TIMELINE_ITEMS.length - 1 ? 'border-b border-white/10' : ''
+              }`}
+            >
+              <div className="font-mono-tabular text-[12px] text-[#f5c38b] sm:col-span-3">
+                {pick(item.period)}
+              </div>
+              <div className="sm:col-span-9">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[15px] font-semibold text-white">
+                    {pick(item.role)}
+                  </span>
+                  <span className="text-white/45">·</span>
+                  {item.url ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[14px] font-medium text-[#8ec8ff] hover:text-white"
+                    >
+                      {item.organization}
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} />
+                    </a>
+                  ) : (
+                    <span className="text-[14px] text-white/82">
+                      {item.organization}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1.5 mb-0 text-[13.5px] leading-[1.6] text-white/76">
+                  {pick(item.summary)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Bottom 3-Column Glass Cards: Certs / Languages / Tools */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="glass-panel rounded-[18px] p-5">
+          <h3 className="m-0 mb-3 text-[15px] font-semibold text-white">
+            {t.about.certsTitle}
+          </h3>
+          <div className="flex flex-col gap-2.5">
+            {CERTIFICATIONS.map((c) => (
+              <div
+                key={c.id}
+                className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2.5"
+              >
+                <div className="text-[13px] font-medium text-white">
+                  {pick(c.title)}
+                </div>
+                <div className="font-mono-tabular mt-0.5 text-[10.5px] text-white/58">
+                  {c.issuer} · {pick(c.date)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="glass-panel rounded-[18px] p-5">
+          <h3 className="m-0 mb-3 text-[15px] font-semibold text-white">
+            {t.about.langsTitle}
+          </h3>
+          <div className="flex flex-col gap-2.5">
+            {LANGUAGES_SPOKEN.map((lang) => (
+              <div
+                key={lang.name.en}
+                className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.045] px-3.5 py-2.5"
+              >
+                <span className="text-[13.5px] font-medium text-white">
+                  {pick(lang.name)}
+                </span>
+                <span className="font-mono-tabular text-[11px] text-[#bfe0ff]">
+                  {pick(lang.level)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="glass-panel rounded-[18px] p-5">
+          <h3 className="m-0 mb-3 text-[15px] font-semibold text-white">
+            {t.about.toolsTitle}
+          </h3>
+          <div className="flex flex-wrap gap-1.5">
+            {CORE_STACK.map((tool) => (
+              <span
+                key={tool}
+                className="rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 text-[12px] text-white/90"
+              >
+                {tool}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import type { DesignWork } from '../data/portfolio';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -54,16 +55,12 @@ export function ProjectModal({
         ? document.activeElement
         : null;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
     const frameId = window.requestAnimationFrame(() => {
       closeButtonRef.current?.focus({ preventScroll: true });
     });
 
     return () => {
       window.cancelAnimationFrame(frameId);
-      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
 
@@ -73,11 +70,19 @@ export function ProjectModal({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
-      } else if (event.key === 'ArrowLeft' && works.length > 1 && currentIndex !== -1) {
+      } else if (
+        event.key === 'ArrowLeft' &&
+        works.length > 1 &&
+        currentIndex !== -1
+      ) {
         event.preventDefault();
         const prevIdx = (currentIndex - 1 + works.length) % works.length;
         onSelectWork(works[prevIdx]);
-      } else if (event.key === 'ArrowRight' && works.length > 1 && currentIndex !== -1) {
+      } else if (
+        event.key === 'ArrowRight' &&
+        works.length > 1 &&
+        currentIndex !== -1
+      ) {
         event.preventDefault();
         const nextIdx = (currentIndex + 1) % works.length;
         onSelectWork(works[nextIdx]);
@@ -107,16 +112,12 @@ export function ProjectModal({
           onClose();
         }
       }}
-      data-lenis-prevent
-      className="fixed inset-0 z-50 flex items-center justify-center p-0 backdrop-blur-xs sm:p-6 lg:p-10"
-      style={{
-        backgroundColor: 'color-mix(in oklch, var(--ink) 55%, transparent)',
-      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#02081c]/70 p-0 backdrop-blur-md sm:p-6"
     >
-      <div className="relative flex h-[100dvh] w-full max-w-[1080px] flex-col overflow-y-auto rounded-none bg-[var(--bg)] text-[var(--ink)] sm:h-auto sm:max-h-[90dvh] sm:rounded-[2px]">
-        {/* Sheet Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[var(--rule)] bg-[var(--bg)] px-5 py-4 sm:px-8">
-          <div className="font-mono-tabular flex min-w-0 items-center gap-3 text-[12px] text-[var(--ink-3)]">
+      <div className="relative flex h-[100dvh] w-full max-w-[1040px] flex-col overflow-hidden rounded-none border border-white/24 bg-[#08163a]/94 text-white shadow-[0_32px_96px_rgba(2,10,38,0.7)] backdrop-blur-2xl sm:h-auto sm:max-h-[90dvh] sm:rounded-[24px]">
+        {/* Header */}
+        <div className="flex items-center justify-between gap-4 border-b border-white/12 px-5 py-3.5 sm:px-7">
+          <div className="font-mono-tabular flex min-w-0 items-center gap-3 text-[11.5px] text-white/65">
             {currentIndex !== -1 ? (
               <span className="whitespace-nowrap">
                 {currentIndex + 1} / {works.length}
@@ -127,25 +128,24 @@ export function ProjectModal({
             </span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-5">
+          <div className="flex shrink-0 items-center gap-2">
             {hasMultiple ? (
-              <div className="hidden items-center gap-3 border-r border-[var(--rule)] pr-5 text-[13px] sm:flex">
+              <div className="hidden items-center gap-1 pr-2 sm:flex">
                 <button
                   type="button"
                   onClick={goPrev}
-                  className="cursor-pointer whitespace-nowrap text-[var(--ink-2)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--ink)]"
+                  aria-label={t.work.prev}
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/8 text-white/85 hover:bg-white/16"
                 >
-                  ← {t.work.prev}
+                  <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.7} />
                 </button>
-                <span className="select-none text-[var(--rule-strong)]" aria-hidden="true">
-                  /
-                </span>
                 <button
                   type="button"
                   onClick={goNext}
-                  className="cursor-pointer whitespace-nowrap text-[var(--ink-2)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--ink)]"
+                  aria-label={t.work.next}
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/8 text-white/85 hover:bg-white/16"
                 >
-                  {t.work.next} →
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
                 </button>
               </div>
             ) : null}
@@ -154,99 +154,104 @@ export function ProjectModal({
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
-              className="inline-flex min-h-[36px] cursor-pointer items-center px-1 whitespace-nowrap text-[13px] font-medium text-[var(--ink)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--accent)]"
+              aria-label={t.work.close}
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-white/10 text-white hover:bg-white/20"
             >
-              {t.work.close}
+              <X className="h-4 w-4" strokeWidth={1.7} />
             </button>
           </div>
         </div>
 
-        {/* Split Detail Body */}
-        <div className="grid flex-1 grid-cols-1 lg:grid-cols-12">
-          {/* Uncropped Artwork Mount */}
-          <div className="flex items-center justify-center bg-[var(--mat)] p-5 sm:p-8 lg:col-span-7 lg:p-10">
+        {/* Content */}
+        <div className="grid flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-12">
+          <div className="flex items-center justify-center bg-[#040c24]/72 p-5 sm:p-8 lg:col-span-7">
             <img
               src={activeWork.image}
               alt={title}
-              width={808}
-              height={632}
-              className="max-h-[46dvh] w-full rounded-[2px] object-contain lg:max-h-[66dvh]"
+              className="max-h-[46dvh] w-full rounded-[14px] border border-white/12 object-contain lg:max-h-[64dvh]"
             />
           </div>
 
-          {/* Editorial Details Column */}
-          <div className="flex flex-col justify-between gap-8 p-5 sm:p-8 lg:col-span-5 lg:border-l lg:border-[var(--rule)] lg:p-10">
-            <div className="min-w-0">
+          <div className="flex flex-col justify-between gap-6 p-5 sm:p-8 lg:col-span-5 lg:border-l lg:border-white/12">
+            <div>
               <h3
                 id="project-sheet-title"
-                className="text-[clamp(1.375rem,2.4vw,1.875rem)] font-medium leading-[1.16] tracking-[-0.028em] text-[var(--ink)]"
+                className="m-0 text-[clamp(1.3rem,2.2vw,1.75rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-white"
               >
                 {title}
               </h3>
-
               <p
                 id="project-sheet-summary"
-                className="mt-4 text-[15px] leading-[1.65] text-[var(--ink-2)]"
+                className="mt-3.5 text-[14px] leading-[1.65] text-white/80"
               >
                 {summary}
               </p>
 
-              <dl className="mt-8 border-t border-[var(--rule)]">
-                <div className="flex items-baseline justify-between gap-4 border-b border-[var(--rule)] py-3.5">
-                  <dt className="font-mono-tabular shrink-0 text-[11px] text-[var(--ink-3)]">
+              <dl className="mt-6 border-t border-white/12">
+                <div className="flex items-baseline justify-between gap-4 border-b border-white/10 py-3">
+                  <dt className="font-mono-tabular text-[11px] text-white/55">
                     {t.work.discipline}
                   </dt>
-                  <dd className="text-right text-[13px] text-[var(--ink)]">
+                  <dd className="text-right text-[13px] text-white">
                     {categoryLabel}
                   </dd>
                 </div>
-
-                <div className="flex items-baseline justify-between gap-4 border-b border-[var(--rule)] py-3.5">
-                  <dt className="font-mono-tabular shrink-0 text-[11px] text-[var(--ink-3)]">
+                <div className="flex items-baseline justify-between gap-4 border-b border-white/10 py-3">
+                  <dt className="font-mono-tabular text-[11px] text-white/55">
                     {t.work.year}
                   </dt>
-                  <dd className="font-mono-tabular text-right text-[13px] text-[var(--ink)]">
+                  <dd className="font-mono-tabular text-right text-[13px] text-white">
                     {activeWork.year}
                   </dd>
                 </div>
-
-                <div className="flex flex-col gap-1.5 border-b border-[var(--rule)] py-3.5">
-                  <dt className="font-mono-tabular text-[11px] text-[var(--ink-3)]">
+                <div className="flex flex-col gap-1.5 py-3">
+                  <dt className="font-mono-tabular text-[11px] text-white/55">
                     {t.work.tools}
                   </dt>
-                  <dd className="font-mono-tabular text-[12px] leading-[1.55] text-[var(--ink-2)]">
-                    {activeWork.tools.join(' · ')}
+                  <dd className="mt-1 flex flex-wrap gap-1.5">
+                    {activeWork.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="font-mono-tabular rounded-full border border-white/14 bg-white/[0.08] px-2.5 py-0.5 text-[11px] text-white/88"
+                      >
+                        {tool}
+                      </span>
+                    ))}
                   </dd>
                 </div>
               </dl>
             </div>
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3">
               <a
                 href={activeWork.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-between gap-3 rounded-[2px] bg-[var(--ink)] px-5 py-3 text-[14px] font-medium whitespace-nowrap text-[var(--bg)] transition-colors duration-[var(--dur-fast)] hover:bg-[var(--accent)]"
+                className="group inline-flex items-center justify-between gap-3 rounded-full border border-white/30 bg-gradient-to-br from-[#428eff]/92 to-[#185ad6]/95 py-2.5 pr-2.5 pl-5 text-[13.5px] font-semibold text-white shadow-[0_10px_24px_rgba(4,20,76,0.4)]"
               >
                 <span>{t.work.openBehance}</span>
-                <span aria-hidden="true">↗</span>
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/18 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+                </span>
               </a>
 
               {hasMultiple ? (
-                <div className="flex items-center justify-between border-t border-[var(--rule)] pt-3 text-[13px] sm:hidden">
+                <div className="flex items-center justify-between border-t border-white/10 pt-3 sm:hidden">
                   <button
                     type="button"
                     onClick={goPrev}
-                    className="inline-flex min-h-[44px] cursor-pointer items-center whitespace-nowrap text-[var(--ink-2)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--ink)]"
+                    className="inline-flex cursor-pointer items-center gap-1 text-[13px] text-white/80"
                   >
-                    ← {t.work.prev}
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    {t.work.prev}
                   </button>
                   <button
                     type="button"
                     onClick={goNext}
-                    className="inline-flex min-h-[44px] cursor-pointer items-center whitespace-nowrap text-[var(--ink-2)] transition-colors duration-[var(--dur-fast)] hover:text-[var(--ink)]"
+                    className="inline-flex cursor-pointer items-center gap-1 text-[13px] text-white/80"
                   >
-                    {t.work.next} →
+                    {t.work.next}
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
               ) : null}
