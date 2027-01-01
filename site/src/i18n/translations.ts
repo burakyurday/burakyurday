@@ -6,30 +6,27 @@ export interface Translations {
     toggleTheme: string;
   };
   nav: {
-    subtitle: string;
     work: string;
     code: string;
     about: string;
     contact: string;
-    index: string;
     menu: string;
     close: string;
     languageSwitchLabel: string;
   };
-  orbit: {
-    hintDesktop: string;
-    hintMobile: string;
-    openCase: string;
-    exploreIndex: string;
+  hero: {
+    topScript: string;
+    displayWord: string;
+    connector: string;
+    signature: string;
+    playLabel: string;
+    pauseLabel: string;
   };
   identity: {
-    bgTop: string;
-    bgBottom: string;
     eyebrow: string;
+    heading: string;
     statement: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
-    disciplines: [string, string, string, string];
+    disciplines: Array<{ title: string; detail: string }>;
   };
   work: {
     heading: string;
@@ -55,23 +52,18 @@ export interface Translations {
     intro: string;
     githubLink: string;
     stackTitle: string;
-    folderHint: string;
   };
   about: {
     heading: string;
-    experienceTitle: string;
     certsTitle: string;
     langsTitle: string;
-    agencyNote: string;
     agencyLinkLabel: string;
   };
   contact: {
-    availability: string;
-    statement: string;
+    heading: string;
     copy: string;
     copied: string;
     sendEmail: string;
-    localTime: string;
     rights: string;
   };
 }
@@ -83,40 +75,37 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       toggleTheme: 'Temayı değiştir',
     },
     nav: {
-      subtitle: 'Tasarım · Reprografi · Yazılım',
       work: 'İşler',
       code: 'Yazılım',
       about: 'Hakkında',
       contact: 'İletişim',
-      index: 'İndeks',
       menu: 'Menü',
       close: 'Kapat',
       languageSwitchLabel: 'Dil seçimi',
     },
-    orbit: {
-      hintDesktop: 'Sürükle veya kartların üzerine gel · Açmak için tıkla',
-      hintMobile: 'Kaydır · Açmak için bir işe dokun',
-      openCase: 'İşi incele',
-      exploreIndex: 'Tüm işler',
+    hero: {
+      topScript: 'Tasarım ve Kod',
+      displayWord: 'Portfolio',
+      connector: 'by',
+      signature: 'Burak Yurday',
+      playLabel: 'Animasyonu oynat',
+      pauseLabel: 'Animasyonu duraklat',
     },
     identity: {
-      bgTop: 'Creative',
-      bgBottom: 'Developer',
-      eyebrow: 'İZMİR · SAUERESSIG & MUTFAK AJANS',
+      eyebrow: 'İzmir, Saueressig & Mutfak Ajans',
+      heading: 'Baskı öncesi hassasiyet, modern web mühendisliği.',
       statement:
-        'Baskı öncesi reprografideki milimetrik hassasiyeti, modern web arayüzleri ve Rust tabanlı masaüstü araçlarla birleştiriyorum.',
-      ctaPrimary: 'İletişime geç',
-      ctaSecondary: 'Yazılımları gör',
+        'Ambalaj reprografisindeki renk ayrımı ve milimetrik baskı disiplinini, React arayüzleri ve Rust tabanlı masaüstü araçlara taşıyorum.',
       disciplines: [
-        'Marka & Logo',
-        'Editoryal & Baskı',
-        'Reprografi',
-        'Web & Yazılım',
+        { title: 'Marka & Logo', detail: 'Vektör kimlik sistemleri ve kurumsal amblemler' },
+        { title: 'Editoryal & Baskı', detail: 'Kitap kapağı, dergi mizanpajı ve baskı hazırlığı' },
+        { title: 'Reprografi', detail: 'Endüstriyel ambalaj için renk ayrımı ve kalite kontrol' },
+        { title: 'Web & Yazılım', detail: 'TypeScript web uygulamaları ve Rust / Tauri araçlar' },
       ],
     },
     work: {
       heading: 'Seçili işler',
-      intro: 'Marka kimliği, editoryal mizanpaj, ambalaj ve baskı arşivi.',
+      intro: 'Marka kimliği, editoryal mizanpaj ve ambalaj çalışmalarından bir seçki.',
       viewGrid: 'Izgara',
       viewIndex: 'Liste',
       filters: {
@@ -128,35 +117,28 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       prev: 'Önceki',
       next: 'Sonraki',
       close: 'Kapat',
-      openBehance: "Behance'de incele",
+      openBehance: "Behance'de aç",
       tools: 'Araçlar',
       year: 'Yıl',
       discipline: 'Disiplin',
     },
     code: {
       heading: 'Yazılım & Araçlar',
-      intro:
-        'Yaratıcı ekipler ve günlük üretim akışları için geliştirilen masaüstü uygulamaları, web platformları ve otomasyonlar.',
-      githubLink: 'github.com/burakyurday',
-      stackTitle: 'Çekirdek Araçlar',
-      folderHint: 'Aç',
+      intro: 'Yaratıcı ekipler için geliştirilen masaüstü uygulamaları, web platformları ve otomasyonlar.',
+      githubLink: 'GitHub profili',
+      stackTitle: 'Teknolojiler',
     },
     about: {
       heading: 'Deneyim & Eğitim',
-      experienceTitle: 'Yolculuk',
       certsTitle: 'Sertifikalar',
       langsTitle: 'Diller',
-      agencyNote:
-        'Mutfak Ajans çatısı altında marka kimliği, özel içerik sistemleri ve dijital araçlar geliştiriyorum.',
       agencyLinkLabel: 'mutfakajans.com.tr',
     },
     contact: {
-      availability: 'Yeni proje ve iş birliklerine açık',
-      statement: 'Bir proje üzerine konuşalım.',
-      copy: 'Kopyala',
+      heading: 'Bir proje üzerine konuşalım.',
+      copy: 'E-postayı kopyala',
       copied: 'Kopyalandı',
       sendEmail: 'E-posta gönder',
-      localTime: 'İzmir',
       rights: '© 2026 M. Burak Yurday',
     },
   },
@@ -166,42 +148,39 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       toggleTheme: 'Toggle theme',
     },
     nav: {
-      subtitle: 'Design · Pre-Press · Software',
       work: 'Work',
-      code: 'Code',
+      code: 'Software',
       about: 'About',
       contact: 'Contact',
-      index: 'Index',
       menu: 'Menu',
       close: 'Close',
       languageSwitchLabel: 'Language switcher',
     },
-    orbit: {
-      hintDesktop: 'Drag or hover a card to pause · Click to open',
-      hintMobile: 'Swipe · Tap any work to open',
-      openCase: 'Open case',
-      exploreIndex: 'All work',
+    hero: {
+      topScript: 'A Design & Code',
+      displayWord: 'Portfolio',
+      connector: 'of',
+      signature: 'Burak Yurday',
+      playLabel: 'Play animation',
+      pauseLabel: 'Pause animation',
     },
     identity: {
-      bgTop: 'Creative',
-      bgBottom: 'Developer',
-      eyebrow: 'İZMİR · SAUERESSIG & MUTFAK AJANS',
+      eyebrow: 'İzmir, Saueressig & Mutfak Ajans',
+      heading: 'Pre-press precision meets web engineering.',
       statement:
-        'Pairing industrial pre-press precision with modern web interfaces and Rust-powered desktop tools.',
-      ctaPrimary: 'Get in touch',
-      ctaSecondary: 'Explore software',
+        'Bringing industrial color separation and print discipline into fast React interfaces and Rust-powered desktop tools.',
       disciplines: [
-        'Brand & Logo',
-        'Editorial & Print',
-        'Reprography',
-        'Web & Software',
+        { title: 'Brand & Logo', detail: 'Vector identity systems and institutional emblems' },
+        { title: 'Editorial & Print', detail: 'Book covers, multi-page magazines, and press prep' },
+        { title: 'Reprography', detail: 'Color separation and QC for industrial packaging' },
+        { title: 'Web & Software', detail: 'TypeScript web apps and Rust / Tauri utilities' },
       ],
     },
     work: {
       heading: 'Selected work',
-      intro: 'Archive across brand identity, editorial print, and packaging.',
+      intro: 'A selection of brand identity, editorial print, and packaging work.',
       viewGrid: 'Grid',
-      viewIndex: 'Index',
+      viewIndex: 'List',
       filters: {
         all: 'All',
         brand: 'Brand & Logo',
@@ -218,28 +197,21 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     code: {
       heading: 'Software & Tools',
-      intro:
-        'Desktop applications, web platforms, and quiet automation built for creative teams and practical workflows.',
-      githubLink: 'github.com/burakyurday',
-      stackTitle: 'Core Stack',
-      folderHint: 'Open',
+      intro: 'Desktop applications, web platforms, and automation built for creative production.',
+      githubLink: 'GitHub profile',
+      stackTitle: 'Stack',
     },
     about: {
       heading: 'Experience & Education',
-      experienceTitle: 'Timeline',
       certsTitle: 'Certifications',
       langsTitle: 'Languages',
-      agencyNote:
-        'Through Mutfak Ajans, I design brand identities, custom web platforms, and tools for creative teams.',
       agencyLinkLabel: 'mutfakajans.com.tr',
     },
     contact: {
-      availability: 'Open to select projects & collaborations',
-      statement: "Let's talk about a project.",
-      copy: 'Copy',
+      heading: 'Let us talk about a project.',
+      copy: 'Copy email',
       copied: 'Copied',
       sendEmail: 'Send email',
-      localTime: 'İzmir',
       rights: '© 2026 M. Burak Yurday',
     },
   },

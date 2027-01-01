@@ -11,10 +11,13 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    transition: background-color 420ms var(--ease-cinematic), color 420ms var(--ease-cinematic);
+    transition:
+      background-color 360ms var(--ease-expo),
+      color 360ms var(--ease-expo);
   }
 
   html.lenis,
@@ -30,12 +33,12 @@
   }
 
   ::selection {
-    background: var(--cobalt);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--cobalt);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 }
@@ -45,138 +48,70 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Central Orbit Light Core */
-.orbit-light-core {
-  position: relative;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle,
-    var(--core-light) 0%,
-    rgba(210, 230, 255, 0.72) 14%,
-    var(--core-halo) 36%,
-    rgba(22, 82, 204, 0.08) 58%,
-    transparent 76%
-  );
-  animation: coreBreathe 5.2s ease-in-out infinite;
+.font-script {
+  font-family: var(--font-script);
 }
 
-@keyframes coreBreathe {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0.92;
+/* Golden Ratio (1 : 1.618) Responsive Columns */
+.golden-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--fib-4);
+}
+
+.golden-split-reverse {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--fib-4);
+}
+
+@media (min-width: 1024px) {
+  .golden-split {
+    grid-template-columns: 1fr 1.618fr;
+    gap: var(--fib-5);
   }
-  50% {
-    transform: translate(-50%, -50%) scale(1.08);
-    opacity: 1;
+
+  .golden-split-reverse {
+    grid-template-columns: 1.618fr 1fr;
+    gap: var(--fib-5);
   }
 }
 
-/* Orbit ambient starfield / subtle architectural grid */
-.orbit-grid {
-  background-image:
-    radial-gradient(circle at 50% 48%, var(--cobalt-glow) 0%, transparent 56%),
-    linear-gradient(to right, var(--rule) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
-  background-size: 100% 100%, 96px 96px, 96px 96px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 18%, transparent 82%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 18%, transparent 82%);
-  opacity: 0.34;
+/* Fixed subtle matte paper film grain (GPU-safe, pointer-events-none) */
+.matte-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Floating Pill Nav */
-.pill-surface {
-  background: var(--pill-bg);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid var(--rule-strong);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+/* Frosted nav surface with reduced-transparency fallback */
+.nav-surface {
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--rule);
 }
 
-/* Seamless Dark Studio Portrait Blend (ADRIANUS / FOCUSLAB style) */
-.portrait-stage-mask {
-  mask-image: radial-gradient(ellipse 68% 82% at 50% 46%, black 52%, transparent 96%);
-  -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 46%, black 52%, transparent 96%);
+@media (prefers-reduced-transparency: reduce) {
+  .nav-surface {
+    background: var(--bg-elev);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
-.portrait-blend {
-  mix-blend-mode: lighten;
-}
-
-html[data-theme='light'] .portrait-blend {
-  mix-blend-mode: normal;
-  mask-image: none;
-  -webkit-mask-image: none;
-  border-radius: 26px;
-  box-shadow: 0 24px 60px rgba(11, 16, 32, 0.22);
-}
-
-/* Subtle horizontal light streak (Monoio reference homage) */
-.cobalt-stage-glow {
-  background:
-    radial-gradient(ellipse 60% 58% at 50% 42%, rgba(28, 102, 240, 0.42) 0%, rgba(10, 38, 112, 0.16) 48%, transparent 74%),
-    radial-gradient(ellipse 46% 32% at 78% 18%, rgba(104, 181, 255, 0.2) 0%, transparent 70%);
-}
-
-html[data-theme='light'] .cobalt-stage-glow {
-  background:
-    radial-gradient(ellipse 60% 58% at 50% 42%, rgba(24, 88, 214, 0.16) 0%, rgba(24, 88, 214, 0.06) 48%, transparent 74%),
-    radial-gradient(ellipse 46% 32% at 78% 18%, rgba(104, 181, 255, 0.12) 0%, transparent 70%);
-}
-
-/* Translucent 3D Folder Card (Mobile Blue Folders reference homage) */
-.glass-folder {
-  position: relative;
-  border-radius: 18px;
-  border-top-left-radius: 6px;
-  background: var(--folder-body);
-  border: 1px solid var(--rule-strong);
-  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  transition: transform 360ms var(--ease-cinematic), border-color 280ms var(--ease-cinematic), box-shadow 360ms var(--ease-cinematic);
-}
-
-.glass-folder::before {
-  content: '';
-  position: absolute;
-  top: -12px;
-  left: -1px;
-  width: 96px;
-  height: 14px;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-  background: var(--folder-tab);
-  border: 1px solid var(--rule-strong);
-  border-bottom: none;
-}
-
-.glass-folder:hover {
-  transform: translateY(-6px);
-  border-color: var(--cobalt);
-  box-shadow: 0 28px 60px rgba(8, 38, 128, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-}
-
-.folder-peek {
-  transition: transform 420ms var(--ease-cinematic);
-}
-
-.glass-folder:hover .folder-peek {
-  transform: translateY(-8px) rotate(-1.5deg);
-}
-
-/* Horizontal hide-scrollbar helper for mobile orbit strip */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* Hero Display Word Ivory-to-White Tonal Split (faithful to reference GIF) */
+.hero-portfolio-word {
+  background: linear-gradient(90deg, var(--hero-ivory) 0%, var(--hero-ivory) 46%, var(--text) 62%, var(--text) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbit-light-core {
-    animation: none;
-  }
-
   *,
   *::before,
   *::after {

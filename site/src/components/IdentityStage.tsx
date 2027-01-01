@@ -1,97 +1,71 @@
-import { ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { PROFILE } from '../data/portfolio';
 import { useLanguage } from '../context/LanguageContext';
 
 export function IdentityStage() {
   const { t } = useLanguage();
+  const reduce = useReducedMotion();
 
   return (
     <section
       id="about-stage"
-      className="relative flex min-h-[92dvh] w-full flex-col justify-between overflow-hidden border-t border-[var(--rule)] px-5 pt-20 pb-8 sm:px-8 lg:px-12"
+      className="w-full scroll-mt-20 border-t border-[var(--rule)] px-5 py-[89px] sm:px-8 lg:py-[144px]"
     >
-      {/* Electric Cobalt Volumetric Stage Glow (ADRIANUS / FOCUSLAB homage) */}
-      <div
-        aria-hidden="true"
-        className="cobalt-stage-glow pointer-events-none absolute inset-0"
-      />
-
-      {/* Top micro eyebrow */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px]">
-        <div className="font-mono-tabular text-[11px] uppercase tracking-[0.16em] text-[var(--text-3)]">
-          {t.identity.eyebrow}
-        </div>
-      </div>
-
-      {/* Center Layered Stage: Giant Display Type BEHIND Seamlessly Masked Studio Portrait */}
-      <div className="relative mx-auto my-8 flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center lg:my-0">
-        {/* Background Giant Typography */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none flex w-full flex-col items-center justify-center leading-[0.84] font-bold tracking-[-0.045em] select-none"
+      <div className="golden-split mx-auto max-w-[1400px] items-start">
+        {/* Left (38.2%): Clean studio portrait with crisp architectural ratio */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="overflow-hidden rounded-[var(--radius-card)] bg-[var(--bg-elev)]"
         >
-          <span className="text-[clamp(3.8rem,15vw,13.5rem)] text-[var(--cobalt)] opacity-85">
-            {t.identity.bgTop}
-          </span>
-          <span className="-mt-[0.06em] text-[clamp(3.4rem,13.5vw,12rem)] text-[var(--text)] opacity-[0.12]">
-            {t.identity.bgBottom}
-          </span>
-        </div>
-
-        {/* Burak's real dark-studio portrait seamlessly melting into the canvas */}
-        <div className="pointer-events-none relative -mt-[5.2rem] w-[min(78vw,380px)] sm:-mt-[7.5rem] lg:absolute lg:bottom-[-2rem] lg:left-1/2 lg:mt-0 lg:w-[440px] lg:-translate-x-1/2">
           <img
             src={PROFILE.portrait}
             alt={PROFILE.name}
             loading="lazy"
-            className="portrait-stage-mask portrait-blend block w-full object-cover"
+            className="block aspect-[4/5] w-full object-cover object-top"
           />
-        </div>
+        </motion.div>
 
-        {/* Left floating statement (ADRIANUS left anchor) */}
-        <div className="relative z-20 mt-6 w-full max-w-[340px] text-center lg:absolute lg:top-1/2 lg:left-0 lg:mt-0 lg:-translate-y-1/2 lg:text-left">
-          <p className="m-0 text-[14.5px] leading-[1.68] text-[var(--text-2)]">
-            {t.identity.statement}
-          </p>
-        </div>
+        {/* Right (61.8%): Disciplined typography + 4 hairline capability rows */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col justify-between lg:pt-2"
+        >
+          <div>
+            <p className="font-mono-tabular m-0 text-[11.5px] uppercase tracking-[0.14em] text-[var(--text-3)]">
+              {t.identity.eyebrow}
+            </p>
 
-        {/* Right floating Focuslab-style pill CTA cluster */}
-        <div className="relative z-20 mt-6 flex flex-wrap items-center justify-center gap-3 lg:absolute lg:right-0 lg:bottom-10 lg:mt-0 lg:flex-col lg:items-end">
-          <a
-            href="#contact"
-            className="group inline-flex items-center gap-3 rounded-full bg-[var(--cta-bg)] py-2 pr-2 pl-5 text-[13.5px] font-semibold text-[var(--cta-ink)] shadow-[0_14px_34px_rgba(0,0,0,0.28)] transition-transform duration-200 active:scale-[0.98]"
-          >
-            <span>{t.identity.ctaPrimary}</span>
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--cobalt)] text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-              <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
-            </span>
-          </a>
+            <h2 className="mt-[21px] mb-0 max-w-[18ch] text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.08] tracking-[-0.035em] text-[var(--text)]">
+              {t.identity.heading}
+            </h2>
 
-          <a
-            href="#code"
-            className="pill-surface inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-medium text-[var(--text)] transition-colors hover:border-[var(--cobalt)]"
-          >
-            {t.identity.ctaSecondary}
-          </a>
-        </div>
-      </div>
+            <p className="mt-[21px] mb-0 max-w-[54ch] text-[16px] leading-[1.68] text-[var(--text-2)]">
+              {t.identity.statement}
+            </p>
+          </div>
 
-      {/* Bottom 4 edge-pinned discipline tags (ADRIANUS homage) */}
-      <div className="relative z-20 mx-auto grid w-full max-w-[1440px] grid-cols-2 gap-3 border-t border-[var(--rule)] pt-5 text-[12.5px] font-medium text-[var(--text-2)] sm:grid-cols-4">
-        {t.identity.disciplines.map((item, idx) => (
-          <span
-            key={item}
-            className={
-              idx === 0
-                ? 'text-left'
-                : idx === 3
-                  ? 'sm:text-right'
-                  : 'sm:text-center'
-            }
-          >
-            {item}
-          </span>
-        ))}
+          <dl className="mt-[55px] mb-0 grid grid-cols-1 gap-x-[34px] sm:grid-cols-2">
+            {t.identity.disciplines.map((item) => (
+              <div
+                key={item.title}
+                className="border-t border-[var(--rule)] py-[21px]"
+              >
+                <dt className="text-[15px] font-medium tracking-[-0.015em] text-[var(--text)]">
+                  {item.title}
+                </dt>
+                <dd className="m-0 mt-1.5 text-[13.5px] leading-[1.55] text-[var(--text-2)]">
+                  {item.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
       </div>
     </section>
   );

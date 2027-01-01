@@ -5,7 +5,7 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { AboutTimeline } from './components/AboutTimeline';
 import { FolderProjects } from './components/FolderProjects';
 import { IdentityStage } from './components/IdentityStage';
-import { OrbitHero } from './components/OrbitHero';
+import { KineticHero } from './components/KineticHero';
 import { ProjectModal } from './components/ProjectModal';
 import { TopNav } from './components/TopNav';
 import { WorkIndex } from './components/WorkIndex';
@@ -32,7 +32,9 @@ function PortfolioShell() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#050811' : '#f1f0ec');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#161616' : '#f7f7f5');
+    }
     try {
       window.localStorage.setItem(THEME_KEY, theme);
     } catch {
@@ -53,7 +55,7 @@ function PortfolioShell() {
     if (!ok) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (time) => Math.min(1, 1.001 - Math.pow(2, -10 * time)),
       smoothWheel: true,
       anchors: true,
@@ -73,6 +75,8 @@ function PortfolioShell() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      <div className="matte-grain" aria-hidden="true" />
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[var(--cta-bg)] focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-[var(--cta-ink)]"
@@ -82,11 +86,13 @@ function PortfolioShell() {
 
       <TopNav
         theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        onToggleTheme={() =>
+          setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+        }
       />
 
       <main id="main-content">
-        <OrbitHero onOpenWork={(w) => handleOpenWork(w, DESIGN_WORKS)} />
+        <KineticHero />
         <IdentityStage />
         <WorkIndex onOpenWork={handleOpenWork} />
         <FolderProjects />

@@ -1,49 +1,81 @@
-/* Burak Yurday · Dual-Theme Cinematic Portfolio Tokens (Obsidian + Electric Cobalt / Gallery Paper) */
+/* Burak Yurday · Fibonacci (phi = 1.618) Architectural Portfolio Tokens
+ * Single locked accent: Vermilion Coral (#E84A27)
+ * Matte Neutral Studio Charcoal (#161616) <-> Architectural Paper (#F7F7F5)
+ */
 
 :root,
 html[data-theme='dark'] {
-  --bg: #04070f;
-  --bg-elev: #091022;
-  --surface: rgba(14, 24, 52, 0.56);
-  --surface-strong: rgba(10, 18, 38, 0.88);
-  --pill-bg: rgba(12, 20, 42, 0.58);
-  --text: #f5f7fc;
-  --text-2: rgba(226, 234, 250, 0.76);
-  --text-3: rgba(190, 206, 238, 0.52);
-  --rule: rgba(255, 255, 255, 0.1);
-  --rule-strong: rgba(255, 255, 255, 0.22);
-  --cobalt: #2f7bff;
-  --cobalt-deep: #0b3aa3;
-  --cobalt-glow: rgba(47, 123, 255, 0.34);
-  --core-light: rgba(235, 244, 255, 0.96);
-  --core-halo: rgba(74, 146, 255, 0.34);
-  --cta-bg: #f5f7fc;
-  --cta-ink: #050811;
-  --folder-body: linear-gradient(180deg, rgba(24, 34, 62, 0.9) 0%, rgba(9, 13, 26, 0.96) 100%);
-  --folder-tab: rgba(34, 48, 84, 0.92);
-  --font-sans: 'Plus Jakarta Sans', 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Neutral Studio Surfaces */
+  --bg: #161616;
+  --bg-elev: #1e1e1e;
+  --bg-hover: #242424;
+  --surface: #1b1b1b;
+  --surface-strong: #191919;
+  --nav-bg: rgba(22, 22, 22, 0.86);
+
+  /* Neutral High-Contrast Ink */
+  --text: #f4f4f2;
+  --text-2: #a3a39e;
+  --text-3: #6e6e6a;
+
+  /* Hairlines */
+  --rule: rgba(255, 255, 255, 0.09);
+  --rule-strong: rgba(255, 255, 255, 0.18);
+
+  /* Single Locked Accent (saturation < 80%) */
+  --accent: #e84a27;
+  --accent-ink: #ffffff;
+
+  /* Hero-exclusive artwork tones (faithful to reference GIF) */
+  --hero-ivory: #f6e2c0;
+  --hero-cyan: #1ae8f5;
+
+  /* Primary Button */
+  --cta-bg: #f4f4f2;
+  --cta-ink: #161616;
+
+  /* Shape Lock: consistent 12px cards, 999px interactive controls */
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  /* Fibonacci Spacing Scale (8 / 13 / 21 / 34 / 55 / 89 / 144) */
+  --fib-1: 8px;
+  --fib-2: 13px;
+  --fib-3: 21px;
+  --fib-4: 34px;
+  --fib-5: 55px;
+  --fib-6: 89px;
+  --fib-7: 144px;
+
+  /* Self-hosted Swiss Display + Mono + Hero-only hand script */
+  --font-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-script: 'Shadows Into Light Two', cursive;
+
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-theme='light'] {
-  --bg: #f1f0ec;
+  --bg: #f7f7f5;
   --bg-elev: #ffffff;
-  --surface: rgba(255, 255, 255, 0.78);
-  --surface-strong: rgba(255, 255, 255, 0.96);
-  --pill-bg: rgba(255, 255, 255, 0.72);
-  --text: #0b1020;
-  --text-2: rgba(15, 22, 42, 0.72);
-  --text-3: rgba(15, 22, 42, 0.5);
-  --rule: rgba(11, 16, 32, 0.1);
-  --rule-strong: rgba(11, 16, 32, 0.22);
-  --cobalt: #1858d6;
-  --cobalt-deep: #0b3aa3;
-  --cobalt-glow: rgba(24, 88, 214, 0.18);
-  --core-light: rgba(255, 255, 255, 1);
-  --core-halo: rgba(24, 88, 214, 0.2);
-  --cta-bg: #0b1020;
-  --cta-ink: #f8f9fc;
-  --folder-body: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 238, 248, 0.96) 100%);
-  --folder-tab: rgba(226, 233, 246, 0.96);
+  --bg-hover: #efefec;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --nav-bg: rgba(247, 247, 245, 0.88);
+
+  --text: #141414;
+  --text-2: #575753;
+  --text-3: #858580;
+
+  --rule: rgba(20, 20, 20, 0.1);
+  --rule-strong: rgba(20, 20, 20, 0.2);
+
+  --accent: #d93f1e;
+  --accent-ink: #ffffff;
+
+  --hero-ivory: #1a1918;
+  --hero-cyan: #009bb5;
+
+  --cta-bg: #141414;
+  --cta-ink: #f7f7f5;
 }

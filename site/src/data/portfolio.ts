@@ -71,8 +71,8 @@ export const DESIGN_WORKS: DesignWork[] = [
   {
     id: 'sehit-ahmet-oruc-logo',
     title: {
-      tr: 'Şehit Ahmet Oruç Ortaokulu — Logo Redesign',
-      en: 'Şehit Ahmet Oruç Middle School — Logo Redesign',
+      tr: 'Şehit Ahmet Oruç Ortaokulu, Logo Yenileme',
+      en: 'Şehit Ahmet Oruç Middle School, Logo Redesign',
     },
     category: 'brand',
     categoryLabel: {
@@ -93,8 +93,8 @@ export const DESIGN_WORKS: DesignWork[] = [
   {
     id: 'nutuk-kitap-kapagi',
     title: {
-      tr: 'Fotoğraflarla Nutuk — Kitap Kapağı',
-      en: 'Nutuk in Photographs — Book Cover',
+      tr: 'Fotoğraflarla Nutuk, Kitap Kapağı',
+      en: 'Nutuk in Photographs, Book Cover',
     },
     category: 'editorial',
     categoryLabel: {
@@ -136,8 +136,8 @@ export const DESIGN_WORKS: DesignWork[] = [
   {
     id: 'rock-dergi',
     title: {
-      tr: "Rock'ın Türk Çocukları — Dergi Tasarımı",
-      en: "Rock'ın Türk Çocukları — Editorial Magazine",
+      tr: "Rock'ın Türk Çocukları, Dergi Tasarımı",
+      en: "Rock'ın Türk Çocukları, Editorial Magazine",
     },
     category: 'editorial',
     categoryLabel: {
@@ -178,8 +178,8 @@ export const DESIGN_WORKS: DesignWork[] = [
   {
     id: 'sennheiser-reklam',
     title: {
-      tr: 'Sennheiser — Dergi Reklamı',
-      en: 'Sennheiser — Magazine Advertisement',
+      tr: 'Sennheiser, Dergi Reklamı',
+      en: 'Sennheiser, Magazine Advertisement',
     },
     category: 'editorial',
     categoryLabel: {
@@ -254,14 +254,8 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     },
     stack: ['Rust', 'Tauri', 'React', 'TypeScript'],
     url: 'https://github.com/burakyurday/mutfak-sync',
-    urlLabel: {
-      tr: 'GitHub',
-      en: 'GitHub',
-    },
-    status: {
-      tr: 'Geliştirme Önizlemesi',
-      en: 'Development Preview',
-    },
+    urlLabel: { tr: 'GitHub', en: 'GitHub' },
+    status: { tr: 'Geliştirme Önizlemesi', en: 'Development Preview' },
     featured: true,
   },
   {
@@ -277,20 +271,14 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     },
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
     url: 'https://mutfakajans.com.tr',
-    urlLabel: {
-      tr: 'mutfakajans.com.tr',
-      en: 'mutfakajans.com.tr',
-    },
-    status: {
-      tr: 'Yayında',
-      en: 'In Production',
-    },
+    urlLabel: { tr: 'mutfakajans.com.tr', en: 'mutfakajans.com.tr' },
+    status: { tr: 'Yayında', en: 'In Production' },
   },
   {
     id: 'sos-bark',
     name: 'SOS Bark',
     tagline: {
-      tr: 'Android’den iPhone’a acil bildirim prototipi',
+      tr: 'Android cihazdan iPhone üzerine acil bildirim prototipi',
       en: 'Android-to-iPhone SOS notification prototype',
     },
     description: {
@@ -299,14 +287,8 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     },
     stack: ['Java', 'Android', 'Gradle'],
     url: 'https://github.com/burakyurday/sos-bark',
-    urlLabel: {
-      tr: 'GitHub',
-      en: 'GitHub',
-    },
-    status: {
-      tr: 'Deneysel Prototip',
-      en: 'Experimental Prototype',
-    },
+    urlLabel: { tr: 'GitHub', en: 'GitHub' },
+    status: { tr: 'Deneysel Prototip', en: 'Experimental Prototype' },
   },
   {
     id: 'automated-github-metrics',
@@ -321,14 +303,8 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     },
     stack: ['Python', 'GitHub Actions', 'SVG'],
     url: 'https://github.com/burakyurday/burakyurday',
-    urlLabel: {
-      tr: 'GitHub',
-      en: 'GitHub',
-    },
-    status: {
-      tr: 'Aktif İş Akışı',
-      en: 'Active Workflow',
-    },
+    urlLabel: { tr: 'GitHub', en: 'GitHub' },
+    status: { tr: 'Aktif İş Akışı', en: 'Active Workflow' },
   },
   {
     id: 'modular-discord-bots',
@@ -343,33 +319,18 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     },
     stack: ['Node.js', 'JavaScript', 'discord.js'],
     url: 'https://github.com/burakyurday/discord-economy-bot',
-    urlLabel: {
-      tr: 'GitHub',
-      en: 'GitHub',
-    },
-    status: {
-      tr: 'Açık Kaynak',
-      en: 'Open Source',
-    },
+    urlLabel: { tr: 'GitHub', en: 'GitHub' },
+    status: { tr: 'Açık Kaynak', en: 'Open Source' },
   },
 ];
 
 export const TIMELINE_ITEMS: TimelineItem[] = [
   {
     id: 'saueressig-group',
-    period: {
-      tr: 'Eyl 2026 — Günümüz',
-      en: 'Sep 2026 — Present',
-    },
-    role: {
-      tr: 'Reprographer',
-      en: 'Reprographer',
-    },
+    period: { tr: 'Eyl 2026 / Günümüz', en: 'Sep 2026 / Present' },
+    role: { tr: 'Reprographer', en: 'Reprographer' },
     organization: 'SAUERESSIG Group',
-    location: {
-      tr: 'İzmir, Türkiye',
-      en: 'İzmir, Turkey',
-    },
+    location: { tr: 'İzmir, Türkiye', en: 'İzmir, Turkey' },
     summary: {
       tr: 'Ambalaj ve endüstriyel baskı süreçleri için renk ayrımı, baskı öncesi teknik dosya hazırlığı ve reprografi kalite kontrolü.',
       en: 'Color separation, technical pre-press file preparation, and reprographic quality control for industrial packaging workflows.',
@@ -378,19 +339,10 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     id: 'mutfak-ajans',
-    period: {
-      tr: 'Devam Ediyor',
-      en: 'Ongoing',
-    },
-    role: {
-      tr: 'Kurucu & Kreatif Geliştirici',
-      en: 'Founder & Creative Developer',
-    },
+    period: { tr: 'Devam Ediyor', en: 'Ongoing' },
+    role: { tr: 'Kurucu & Kreatif Geliştirici', en: 'Founder & Creative Developer' },
     organization: 'Mutfak Ajans',
-    location: {
-      tr: 'İzmir, Türkiye',
-      en: 'İzmir, Turkey',
-    },
+    location: { tr: 'İzmir, Türkiye', en: 'İzmir, Turkey' },
     summary: {
       tr: 'Marka kimliği, web platformları, özel içerik yönetim sistemleri ve yaratıcı ekipler için masaüstü araçlarının tasarım ve geliştirme yönetimi.',
       en: 'Directing brand identity systems, web platforms, custom CMS builds, and desktop utilities for creative production teams.',
@@ -400,19 +352,10 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     id: 'suzan-divrik-mtal',
-    period: {
-      tr: '2023 — Günümüz',
-      en: '2023 — Present',
-    },
-    role: {
-      tr: 'Grafik Tasarım ve Fotoğrafçılık',
-      en: 'Graphic Design & Photography',
-    },
+    period: { tr: '2023 / Günümüz', en: '2023 / Present' },
+    role: { tr: 'Grafik Tasarım ve Fotoğrafçılık', en: 'Graphic Design & Photography' },
     organization: 'Suzan Divrik MTAL',
-    location: {
-      tr: 'İzmir, Türkiye',
-      en: 'İzmir, Turkey',
-    },
+    location: { tr: 'İzmir, Türkiye', en: 'İzmir, Turkey' },
     summary: {
       tr: 'Erasmus+ Öğrenci Komisyonu Başkanı ve Bölüm Temsilcisi. Tipografi, editoryal baskı, fotoğrafçılık ve görsel iletişim eğitimi.',
       en: 'Erasmus+ Student Commission President and Department Representative. Formal training in typography, print production, and photography.',
@@ -421,19 +364,10 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     id: 'esn-turkiye',
-    period: {
-      tr: 'Eki 2024 — Haz 2026',
-      en: 'Oct 2024 — Jun 2026',
-    },
-    role: {
-      tr: 'Gönüllü Koordinatör',
-      en: 'Volunteer Coordinator',
-    },
+    period: { tr: 'Eki 2024 / Haz 2026', en: 'Oct 2024 / Jun 2026' },
+    role: { tr: 'Gönüllü Koordinatör', en: 'Volunteer Coordinator' },
     organization: 'Erasmus Student Network Türkiye',
-    location: {
-      tr: 'Türkiye',
-      en: 'Turkey',
-    },
+    location: { tr: 'Türkiye', en: 'Turkey' },
     summary: {
       tr: 'Ulusal öğrenci ağı etkinliklerinde gönüllü ekip koordinasyonu ve görsel iletişim süreçlerinin desteklenmesi.',
       en: 'Coordinated volunteer operations and visual communication materials across student network activities.',
@@ -442,19 +376,10 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     id: 'kuzey-yildizi',
-    period: {
-      tr: 'Eyl 2026 — Günümüz',
-      en: 'Sep 2026 — Present',
-    },
-    role: {
-      tr: 'Gönüllü Koordinatör',
-      en: 'Volunteer Coordinator',
-    },
+    period: { tr: 'Eyl 2026 / Günümüz', en: 'Sep 2026 / Present' },
+    role: { tr: 'Gönüllü Koordinatör', en: 'Volunteer Coordinator' },
     organization: 'Kuzey Yıldızı Eğitim ve Kültür Derneği',
-    location: {
-      tr: 'İzmir, Türkiye',
-      en: 'İzmir, Turkey',
-    },
+    location: { tr: 'İzmir, Türkiye', en: 'İzmir, Turkey' },
     summary: {
       tr: 'Eğitim ve kültür odaklı topluluk çalışmalarında gönüllü organizasyon, planlama ve iletişim koordinasyonu.',
       en: 'Supporting volunteer coordination, program logistics, and community communication for education and culture initiatives.',
@@ -466,59 +391,38 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
 export const CERTIFICATIONS: CertificationItem[] = [
   {
     id: 'hem-proje-hazirlama',
-    title: {
-      tr: 'Proje Hazırlama Teknikleri',
-      en: 'Project Preparation Techniques',
-    },
+    title: { tr: 'Proje Hazırlama Teknikleri', en: 'Project Preparation Techniques' },
     issuer: 'Halk Eğitim Merkezi',
     date: { tr: '2025', en: '2025' },
-    credentialId: 'MEB-HEM · 2025',
+    credentialId: 'MEB-HEM 2025',
   },
   {
     id: 'hem-robotik-kodlama',
-    title: {
-      tr: 'Blok Tabanlı Robotik ve Kodlama',
-      en: 'Block-Based Robotics and Coding',
-    },
+    title: { tr: 'Blok Tabanlı Robotik ve Kodlama', en: 'Block-Based Robotics and Coding' },
     issuer: 'Halk Eğitim Merkezi',
     date: { tr: '2025', en: '2025' },
-    credentialId: 'MEB-HEM · 2025',
+    credentialId: 'MEB-HEM 2025',
   },
   {
     id: 'hem-sistem-bakim',
-    title: {
-      tr: 'Bilgisayar Sistem Bakım Onarım',
-      en: 'Computer System Maintenance & Repair',
-    },
+    title: { tr: 'Bilgisayar Sistem Bakım Onarım', en: 'Computer System Maintenance & Repair' },
     issuer: 'Halk Eğitim Merkezi',
     date: { tr: '2025', en: '2025' },
-    credentialId: 'MEB-HEM · 2025',
+    credentialId: 'MEB-HEM 2025',
   },
   {
     id: 'hem-ilk-yardim',
-    title: {
-      tr: 'Ailede İlk Yardım',
-      en: 'Family First Aid',
-    },
+    title: { tr: 'Ailede İlk Yardım', en: 'Family First Aid' },
     issuer: 'Halk Eğitim Merkezi',
     date: { tr: '2025', en: '2025' },
-    credentialId: 'MEB-HEM · 2025',
+    credentialId: 'MEB-HEM 2025',
   },
 ];
 
 export const LANGUAGES_SPOKEN: LanguageSpoken[] = [
-  {
-    name: { tr: 'Türkçe', en: 'Turkish' },
-    level: { tr: 'Anadil', en: 'Native' },
-  },
-  {
-    name: { tr: 'İngilizce', en: 'English' },
-    level: { tr: 'Mesleki Çalışma', en: 'Limited Working' },
-  },
-  {
-    name: { tr: 'Almanca', en: 'German' },
-    level: { tr: 'Başlangıç', en: 'Elementary' },
-  },
+  { name: { tr: 'Türkçe', en: 'Turkish' }, level: { tr: 'Anadil', en: 'Native' } },
+  { name: { tr: 'İngilizce', en: 'English' }, level: { tr: 'Mesleki Çalışma', en: 'Limited Working' } },
+  { name: { tr: 'Almanca', en: 'German' }, level: { tr: 'Başlangıç', en: 'Elementary' } },
 ];
 
 export const CORE_STACK: string[] = [

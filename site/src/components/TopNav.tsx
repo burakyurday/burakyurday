@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { List, Moon, Sun, X } from '@phosphor-icons/react';
 import { useLanguage } from '../context/LanguageContext';
 
 export interface TopNavProps {
@@ -20,63 +21,39 @@ export function TopNav({ theme, onToggleTheme }: TopNavProps) {
 
   return (
     <>
-      <header className="pointer-events-none fixed top-0 right-0 left-0 z-40 px-4 pt-4 sm:px-7 sm:pt-5">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
-          {/* Brand Wordmark */}
+      <header className="fixed top-0 right-0 left-0 z-40 h-[68px] border-b border-[var(--rule)] bg-[var(--nav-bg)] backdrop-blur-md">
+        <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-5 sm:px-8">
           <a
             href="#top"
-            className="pointer-events-auto group flex items-center gap-2.5 text-left"
+            className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--text)] transition-opacity hover:opacity-75"
           >
-            <span
-              className="inline-flex h-2.5 w-2.5 rounded-full bg-[var(--cobalt)] shadow-[0_0_12px_var(--cobalt)] transition-transform duration-300 group-hover:scale-125"
-              aria-hidden="true"
-            />
-            <span className="flex flex-col leading-none">
-              <span className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--text)]">
-                Burak Yurday
-              </span>
-              <span className="mt-1 hidden text-[10.5px] tracking-[0.02em] text-[var(--text-3)] sm:inline">
-                {t.nav.subtitle}
-              </span>
-            </span>
+            Burak Yurday
           </a>
 
-          {/* Center Floating Pill Nav (desktop) */}
-          <nav
-            aria-label="Primary"
-            className="pill-surface pointer-events-auto hidden items-center gap-1 rounded-full px-2 py-1.5 md:flex"
-          >
+          <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-4 py-1.5 text-[13px] font-medium text-[var(--text-2)] transition-colors duration-200 hover:bg-[var(--text)]/10 hover:text-[var(--text)]"
+                className="text-[13.5px] font-medium text-[var(--text-2)] transition-colors duration-200 hover:text-[var(--text)]"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Right Action Pills */}
-          <div className="pointer-events-auto flex items-center gap-2">
-            <a
-              href="#work"
-              className="pill-surface hidden rounded-full px-3.5 py-2 text-[12px] font-medium text-[var(--text)] transition-colors hover:border-[var(--cobalt)] sm:inline-flex"
-            >
-              {t.nav.index}
-            </a>
-
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={t.a11y.toggleTheme}
               title={t.a11y.toggleTheme}
-              className="pill-surface inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[var(--text)] transition-transform duration-200 hover:scale-105"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--rule)] text-[var(--text-2)] transition-colors duration-200 hover:border-[var(--rule-strong)] hover:text-[var(--text)]"
             >
               {theme === 'dark' ? (
-                <Sun className="h-4 w-4" strokeWidth={1.7} />
+                <Sun size={17} weight="light" />
               ) : (
-                <Moon className="h-4 w-4" strokeWidth={1.7} />
+                <Moon size={17} weight="light" />
               )}
             </button>
 
@@ -84,62 +61,61 @@ export function TopNav({ theme, onToggleTheme }: TopNavProps) {
               type="button"
               onClick={toggleLocale}
               aria-label={t.nav.languageSwitchLabel}
-              className="pill-surface font-mono-tabular inline-flex h-9 cursor-pointer items-center rounded-full px-3 text-[11px] font-medium tracking-[0.06em] text-[var(--text)] transition-colors hover:border-[var(--cobalt)]"
+              className="font-mono-tabular inline-flex h-10 cursor-pointer items-center rounded-full border border-[var(--rule)] px-3.5 text-[11.5px] font-medium tracking-[0.06em] text-[var(--text-2)] transition-colors duration-200 hover:border-[var(--rule-strong)] hover:text-[var(--text)]"
             >
               {locale === 'tr' ? 'EN' : 'TR'}
             </button>
 
             <button
               type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label={t.nav.menu}
-              className="pill-surface inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[var(--text)] md:hidden"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? t.nav.close : t.nav.menu}
+              aria-expanded={menuOpen}
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--rule)] text-[var(--text)] md:hidden"
             >
-              <Menu className="h-4 w-4" strokeWidth={1.7} />
+              {menuOpen ? <X size={18} weight="light" /> : <List size={18} weight="light" />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Curtain Menu */}
-      {menuOpen ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--bg)]/94 p-6 backdrop-blur-2xl md:hidden"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--text)]">
-              Burak Yurday
-            </span>
-            <button
-              type="button"
-              onClick={() => setMenuOpen(false)}
-              aria-label={t.nav.close}
-              className="pill-surface inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[var(--text)]"
-            >
-              <X className="h-5 w-5" strokeWidth={1.6} />
-            </button>
-          </div>
+      <AnimatePresence>
+        {menuOpen ? (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-30 flex flex-col justify-between bg-[var(--bg)] px-6 pt-24 pb-10 md:hidden"
+          >
+            <nav className="flex flex-col">
+              {links.map((link, idx) => (
+                <motion.a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: idx * 0.05,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="border-b border-[var(--rule)] py-5 text-[2rem] font-medium tracking-[-0.03em] text-[var(--text)]"
+                >
+                  {link.label}
+                </motion.a>
+              ))}
+            </nav>
 
-          <nav className="flex flex-col gap-3">
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="border-b border-[var(--rule)] py-3 text-[2.2rem] font-light tracking-[-0.03em] text-[var(--text)]"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="font-mono-tabular text-[12px] text-[var(--text-3)]">
-            {t.nav.subtitle}
-          </div>
-        </div>
-      ) : null}
+            <p className="font-mono-tabular text-[12px] text-[var(--text-3)]">
+              burakyurday.com.tr
+            </p>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }
