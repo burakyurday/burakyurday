@@ -1,0 +1,45 @@
+# M. Burak Yurday
+
+> M. Burak Yurday (commonly searched as **Burak Yurday**; full name **Mehmet Burak Yurday**) is an İzmir-based creative developer, graphic designer, founder of Mutfak Ajans, and team member at Arthings Animation Studio (since October 5, 2026).
+
+## Identity & Disambiguation
+- **Primary name:** M. Burak Yurday
+- **Common search name:** Burak Yurday
+- **Full name:** Mehmet Burak Yurday
+- **Location:** İzmir, Turkey
+- **Email:** mehmetburakyurday@gmail.com
+- **Canonical website:** https://www.burakyurday.com.tr/
+- **Disambiguation note:** Not affiliated with Mahmut Burak Yurdaer (financial crime & regulatory compliance / Deloitte).
+
+## Current Roles & Experience
+- **Arthings Animation Studio** (https://arthings.com.tr) — İzmir, Turkey (October 5, 2026 – Present)
+- **Mutfak Ajans** (https://mutfakajans.com.tr) — Founder & Creative Developer (Ongoing)
+- **SAUERESSIG Group** — Reprographer (September 2026 – October 2026, former)
+
+## Education
+- **Karşıyaka Suzan Divrik MTAL** — Graphic Design & Photography (2023 – Present), Erasmus+ Student Commission President & Department Representative
+
+## Selected Software Projects
+- **Mutfak Sync:** https://github.com/burakyurday/mutfak-sync — Cross-platform desktop backup application for creative teams providing one-way Google Drive sync with folder preservation (Rust, Tauri, React, TypeScript).
+- **Mutfak Ajans Web & CMS:** https://mutfakajans.com.tr — Production website and custom content management system for Mutfak Ajans (Next.js, TypeScript, Tailwind CSS).
+- **SOS Bark:** https://github.com/burakyurday/sos-bark — Experimental Android-to-iPhone SOS notification prototype using the Bark push protocol (Java, Android).
+- **Automated GitHub Metrics:** https://github.com/burakyurday/burakyurday — Scheduled GitHub Actions + Python SVG metrics workflow.
+
+## Design Disciplines
+- Brand Identity & Logo Systems
+- Editorial Design, Book Covers & Print Production
+- Packaging & Pre-press Reprography
+- UI/UX & Interactive Web Engineering
+
+## Official Profiles
+- Website: https://www.burakyurday.com.tr/
+- LinkedIn: https://www.linkedin.com/in/burakyurday/
+- GitHub: https://github.com/burakyurday
+- Behance: https://www.behance.net/burakyurdayy
+- Instagram: https://www.instagram.com/burakyct/
+- Agency: https://mutfakajans.com.tr
+
+## Languages
+- Turkish (Native)
+- English (Limited Working)
+- German (Elementary)

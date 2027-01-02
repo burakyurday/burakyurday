@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# AI search & answer engine crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.burakyurday.com.tr/sitemap.xml
+# AI summary file: https://www.burakyurday.com.tr/llms.txt

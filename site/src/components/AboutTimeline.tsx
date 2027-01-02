@@ -188,6 +188,14 @@ export function AboutTimeline() {
                 LinkedIn
               </a>
               <a
+                href={PROFILE.links.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[var(--text)]"
+              >
+                Instagram
+              </a>
+              <a
                 href={PROFILE.links.agency}
                 target="_blank"
                 rel="noopener noreferrer"

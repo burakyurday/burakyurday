@@ -62,6 +62,8 @@ export const PROFILE = {
     behance: 'https://www.behance.net/burakyurdayy',
     github: 'https://github.com/burakyurday',
     linkedin: 'https://www.linkedin.com/in/burakyurday/',
+    instagram: 'https://www.instagram.com/burakyct/',
+    arthings: 'https://arthings.com.tr',
     agency: 'https://mutfakajans.com.tr',
     website: 'https://www.burakyurday.com.tr',
   },
@@ -326,8 +328,21 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
 
 export const TIMELINE_ITEMS: TimelineItem[] = [
   {
+    id: 'arthings-animation-studio',
+    period: { tr: 'Eki 2026 / Günümüz', en: 'Oct 2026 / Present' },
+    role: { tr: 'Ekip Üyesi', en: 'Team Member' },
+    organization: 'Arthings Animation Studio',
+    location: { tr: 'İzmir, Türkiye', en: 'İzmir, Turkey' },
+    summary: {
+      tr: '5 Ekim 2026 tarihinden itibaren İzmir merkezli animasyon, CGI ve görsel efekt stüdyosu Arthings bünyesinde kreatif üretim süreçlerinde yer alıyorum.',
+      en: 'Contributing to creative production workflows at İzmir-based animation, CGI, and VFX studio Arthings Animation Studio since October 5, 2026.',
+    },
+    type: 'experience',
+    url: 'https://arthings.com.tr',
+  },
+  {
     id: 'saueressig-group',
-    period: { tr: 'Eyl 2026 / Günümüz', en: 'Sep 2026 / Present' },
+    period: { tr: 'Eyl 2026 / Eki 2026', en: 'Sep 2026 / Oct 2026' },
     role: { tr: 'Reprographer', en: 'Reprographer' },
     organization: 'SAUERESSIG Group',
     location: { tr: 'İzmir, Türkiye', en: 'İzmir, Turkey' },

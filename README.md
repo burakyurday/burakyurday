@@ -3,13 +3,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/burakyurday?tab=repositories"><img alt="Explore repositories" src="https://img.shields.io/badge/EXPLORE-REPOSITORIES-FF6537?style=flat-square&logo=github&logoColor=white&labelColor=202329"></a>
+  <a href="https://www.burakyurday.com.tr/"><img alt="Portfolio" src="https://img.shields.io/badge/PORTFOLIO-burakyurday.com.tr-FF6537?style=flat-square&logo=googlechrome&logoColor=white&labelColor=202329"></a>
+  <a href="https://www.linkedin.com/in/burakyurday/"><img alt="LinkedIn" src="https://img.shields.io/badge/LINKEDIN-burakyurday-0A66C2?style=flat-square&logo=linkedin&logoColor=white&labelColor=202329"></a>
+  <a href="https://www.behance.net/burakyurdayy"><img alt="Behance" src="https://img.shields.io/badge/BEHANCE-burakyurdayy-1769FF?style=flat-square&logo=behance&logoColor=white&labelColor=202329"></a>
+  <a href="https://www.instagram.com/burakyct/"><img alt="Instagram" src="https://img.shields.io/badge/INSTAGRAM-@burakyct-E4405F?style=flat-square&logo=instagram&logoColor=white&labelColor=202329"></a>
   <a href="https://github.com/burakyurday"><img alt="Follow on GitHub" src="https://img.shields.io/github/followers/burakyurday?style=flat-square&logo=github&logoColor=white&color=FF6537&labelColor=202329&label=FOLLOW"></a>
 </p>
 
 ### Design with intention. Build with purpose.
 
-I'm a creative developer and graphic designer working at the intersection of visual identity, interfaces and software. I run **Mutfak Ajans**, where I build digital products and tools for real creative workflows.
+I'm **M. Burak Yurday** (*Burak Yurday* / *Mehmet Burak Yurday*), an İzmir-based creative developer and graphic designer working at the intersection of visual identity, interfaces and software. I'm part of **[Arthings Animation Studio](https://arthings.com.tr)** (since October 5, 2026) and founder of **[Mutfak Ajans](https://mutfakajans.com.tr)**, where I build digital products and tools for real creative workflows.
 
 ## Selected projects
 

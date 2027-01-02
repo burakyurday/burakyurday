@@ -92,10 +92,10 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       pauseLabel: 'Animasyonu duraklat',
     },
     identity: {
-      eyebrow: 'İzmir, Saueressig & Mutfak Ajans',
+      eyebrow: 'İzmir, Arthings Animation Studio & Mutfak Ajans',
       heading: 'Baskı öncesi hassasiyet, modern web mühendisliği.',
       statement:
-        'Ambalaj reprografisindeki renk ayrımı ve milimetrik baskı disiplinini, React arayüzleri ve Rust tabanlı masaüstü araçlara taşıyorum.',
+        'Ambalaj reprografisindeki renk ayrımı ve milimetrik baskı disiplinini, animasyon prodüksiyonu, React arayüzleri ve Rust tabanlı masaüstü araçlara taşıyorum.',
       disciplines: [
         { title: 'Marka & Logo', detail: 'Vektör kimlik sistemleri ve kurumsal amblemler' },
         { title: 'Editoryal & Baskı', detail: 'Kitap kapağı, dergi mizanpajı ve baskı hazırlığı' },
@@ -139,7 +139,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       copy: 'E-postayı kopyala',
       copied: 'Kopyalandı',
       sendEmail: 'E-posta gönder',
-      rights: '© 2026 M. Burak Yurday',
+      rights: '© 2027 M. Burak Yurday',
     },
   },
   en: {
@@ -165,10 +165,10 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       pauseLabel: 'Pause animation',
     },
     identity: {
-      eyebrow: 'İzmir, Saueressig & Mutfak Ajans',
+      eyebrow: 'İzmir, Arthings Animation Studio & Mutfak Ajans',
       heading: 'Pre-press precision meets web engineering.',
       statement:
-        'Bringing industrial color separation and print discipline into fast React interfaces and Rust-powered desktop tools.',
+        'Bringing industrial color separation and print discipline into animation production, fast React interfaces, and Rust-powered desktop tools.',
       disciplines: [
         { title: 'Brand & Logo', detail: 'Vector identity systems and institutional emblems' },
         { title: 'Editorial & Print', detail: 'Book covers, multi-page magazines, and press prep' },
@@ -212,7 +212,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       copy: 'Copy email',
       copied: 'Copied',
       sendEmail: 'Send email',
-      rights: '© 2026 M. Burak Yurday',
+      rights: '© 2027 M. Burak Yurday',
     },
   },
 };
