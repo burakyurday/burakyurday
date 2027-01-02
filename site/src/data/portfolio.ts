@@ -355,7 +355,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   {
     id: 'mutfak-ajans',
     period: { tr: 'Devam Ediyor', en: 'Ongoing' },
-    role: { tr: 'Kurucu & Kreatif Geliştirici', en: 'Founder & Creative Developer' },
+    role: { tr: 'Kurucu Ortak & Kreatif Geliştirici', en: 'Co-founder & Creative Developer' },
     organization: 'Mutfak Ajans',
     location: { tr: 'İzmir, Türkiye', en: 'İzmir, Turkey' },
     summary: {

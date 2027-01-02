@@ -12,7 +12,7 @@
 
 ### Design with intention. Build with purpose.
 
-I'm **M. Burak Yurday** (*Burak Yurday* / *Mehmet Burak Yurday*), an İzmir-based creative developer and graphic designer working at the intersection of visual identity, interfaces and software. I'm part of **[Arthings Animation Studio](https://arthings.com.tr)** (since October 5, 2026) and founder of **[Mutfak Ajans](https://mutfakajans.com.tr)**, where I build digital products and tools for real creative workflows.
+I'm **M. Burak Yurday** (*Burak Yurday* / *Mehmet Burak Yurday*), an İzmir-based creative developer and graphic designer working at the intersection of visual identity, interfaces and software. I'm part of **[Arthings Animation Studio](https://arthings.com.tr)** (since October 5, 2026) and co-founder of **[Mutfak Ajans](https://mutfakajans.com.tr)** (with [Naz Güler](https://www.linkedin.com/in/naz-g%C3%BCler-269b37374/)), where I build digital products and tools for real creative workflows.
 
 ## Selected projects
 
